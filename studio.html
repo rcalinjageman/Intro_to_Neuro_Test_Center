@@ -139,6 +139,71 @@
     </div>
   </dialog>
 
+  <!-- Export Quiz (Word .docx & Canvas QTI .zip) Modal -->
+  <dialog id="export-quiz-modal" class="modal" aria-labelledby="export-quiz-title">
+    <div class="modal-header">
+      <h2 id="export-quiz-title" style="font-size: 1.15rem;">⬇ Export Quiz (Word &amp; Canvas)</h2>
+      <button id="close-export-modal" type="button" class="btn btn-ghost btn-sm" aria-label="Close">✕</button>
+    </div>
+    <div class="modal-body">
+      <p style="font-size: 0.88rem; color: var(--ink-muted);">
+        Figures are automatically rendered with cover masks applied and quiz labels obscured with clean letter badges (<strong>a, b, c, d…</strong>).
+      </p>
+
+      <label class="checkbox-row">
+        <input id="export-group-dups" type="checkbox" checked />
+        <span>Group identical labels under the same letter (recommended for multi-panel figures)</span>
+      </label>
+
+      <div class="preset-card">
+        <strong>Canvas LMS QTI 1.2 (.zip) Options</strong>
+        <div class="editor-grid-2">
+          <div class="field">
+            <label for="export-canvas-fig-mode">Figure Question Format</label>
+            <select id="export-canvas-fig-mode" class="select">
+              <option value="fill_in_multiple_blanks" selected>Fill-in-the-Blank (a, b, c…) — Default</option>
+              <option value="multiple_dropdowns">Multiple Dropdowns (Recognition)</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="export-canvas-quiz-type">Canvas Quiz Type</label>
+            <select id="export-canvas-quiz-type" class="select">
+              <option value="practice_quiz" selected>Practice Quiz (Ungraded)</option>
+              <option value="assignment">Graded Quiz</option>
+            </select>
+          </div>
+        </div>
+        <label class="checkbox-row">
+          <input id="export-misspellings" type="checkbox" checked />
+          <span>Include aliases &amp; common spelling variations in fill-in-the-blank answers</span>
+        </label>
+        <label class="checkbox-row">
+          <input id="export-ai-misspellings" type="checkbox" />
+          <span>✨ Also ask Gemini for extra realistic student misspellings (uses your API key)</span>
+        </label>
+        <span class="field-hint">Import in Canvas via <strong>Settings → Import Course Content → QTI .zip file</strong>.</span>
+      </div>
+
+      <div class="preset-card">
+        <strong>Microsoft Word (.docx) Options</strong>
+        <label class="checkbox-row">
+          <input id="export-docx-key" type="checkbox" checked />
+          <span>Include separate Instructor Answer Key page at the end</span>
+        </label>
+        <label class="checkbox-row">
+          <input id="export-docx-wordbank" type="checkbox" />
+          <span>Include shuffled Word Bank underneath figures (unchecked = pure fill-in-the-blank)</span>
+        </label>
+      </div>
+
+      <div id="export-status" style="font-size: 0.86rem; font-weight: 600;"></div>
+    </div>
+    <div class="modal-footer" style="justify-content: space-between; flex-wrap: wrap;">
+      <button id="export-docx-btn" type="button" class="btn btn-soft">📄 Download Word (.docx)</button>
+      <button id="export-canvas-btn" type="button" class="btn btn-primary">🎓 Download Canvas QTI (.zip)</button>
+    </div>
+  </dialog>
+
   <!-- Live Student Preview Modal -->
   <dialog id="preview-modal" class="modal modal-wide" aria-labelledby="preview-modal-title">
     <div class="modal-header">

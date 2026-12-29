@@ -343,6 +343,64 @@ function parseJsonSafe(text) {
   return JSON.parse(cleaned);
 }
 
+/**
+ * Generates realistic common college-student misspellings & valid shorthand
+ * for a batch of fill-in-the-blank terms (used optionally during Canvas QTI export).
+ */
+export async function generateMisspellingsBatch({ apiKey, model = 'gemini-3.6-flash', terms = [] }) {
+  const unique = Array.from(new Set(terms.map((t) => String(t || '').trim()).filter(Boolean)));
+  if (!unique.length) return {};
+
+  const prompt = [
+    'You are helping a college professor configure lenient auto-grading for Canvas LMS fill-in-the-blank questions.',
+    'For each scientific/course term below, return 4 to 7 realistic, common student misspellings or close phonetic typos (plus standard abbreviations if any).',
+    'Rules:',
+    '- Only include plausible misspellings of THAT exact term (never include names of different structures).',
+    '- Keep them concise and realistic (e.g., for "Cerebral aqueduct": ["cerebral aquaduct", "cereberal aqueduct", "cerbral aqueduct", "cerebral aquiduct"]).',
+    '',
+    'TERMS:',
+    ...unique.map((t, i) => `${i + 1}. ${t}`),
+  ].join('\n');
+
+  const responseSchema = {
+    type: 'OBJECT',
+    properties: {
+      entries: {
+        type: 'ARRAY',
+        items: {
+          type: 'OBJECT',
+          properties: {
+            term: { type: 'STRING' },
+            variants: { type: 'ARRAY', items: { type: 'STRING' } },
+          },
+          required: ['term', 'variants'],
+        },
+      },
+    },
+    required: ['entries'],
+  };
+
+  const rawJson = await callGemini({
+    apiKey,
+    model,
+    contents: [{ role: 'user', parts: [{ text: prompt }] }],
+    generationConfig: {
+      temperature: 0.2,
+      responseMimeType: 'application/json',
+      responseSchema,
+    },
+  });
+
+  const parsed = parseJsonSafe(rawJson);
+  const map = {};
+  for (const e of parsed?.entries || []) {
+    if (e?.term && Array.isArray(e.variants)) {
+      map[e.term.toLowerCase().trim()] = e.variants.map((v) => String(v || '').trim()).filter(Boolean);
+    }
+  }
+  return map;
+}
+
 function round4(n) {
   return Math.round(n * 10000) / 10000;
 }

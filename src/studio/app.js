@@ -8,8 +8,16 @@
  * - Live Student Preview modal
  */
 
-import { RepoAdapter, supportsDirectoryPicker } from '../shared/fs-adapter.js';
-import { detectFigureLabels, listAvailableGeminiModels, parseBulkQuestions, testGeminiKey } from '../shared/gemini.js';
+import { exportQuizToCanvasQti } from '../shared/export-canvas.js';
+import { exportQuizToDocx } from '../shared/export-docx.js';
+import { RepoAdapter, supportsDirectoryPicker, triggerDownload } from '../shared/fs-adapter.js';
+import {
+  detectFigureLabels,
+  generateMisspellingsBatch,
+  listAvailableGeminiModels,
+  parseBulkQuestions,
+  testGeminiKey,
+} from '../shared/gemini.js';
 import { formatBytes, imageSrcToFlattenedBase64, optimizeFigureFile } from '../shared/image-utils.js';
 import {
   CC_LICENSES,
@@ -52,6 +60,7 @@ const settingsBtn = document.getElementById('open-settings-btn');
 const settingsDialog = document.getElementById('settings-modal');
 const bulkDialog = document.getElementById('bulk-import-modal');
 const batchDialog = document.getElementById('batch-figures-modal');
+const exportDialog = document.getElementById('export-quiz-modal');
 const previewDialog = document.getElementById('preview-modal');
 const toastStack = document.getElementById('toast-stack');
 
@@ -400,6 +409,12 @@ function renderMain() {
   previewBtn.textContent = '▶ Preview as Student';
   previewBtn.addEventListener('click', () => openLivePreview(quiz));
 
+  const exportBtn = document.createElement('button');
+  exportBtn.type = 'button';
+  exportBtn.className = 'btn btn-sm';
+  exportBtn.textContent = '⬇ Export (Word / Canvas)';
+  exportBtn.addEventListener('click', openExportModal);
+
   const batchFigBtn = document.createElement('button');
   batchFigBtn.type = 'button';
   batchFigBtn.className = 'btn btn-primary btn-sm';
@@ -418,7 +433,7 @@ function renderMain() {
   delQuizBtn.textContent = 'Delete Quiz';
   delQuizBtn.addEventListener('click', () => deleteActiveQuiz(quiz));
 
-  btnGroup.append(previewBtn, batchFigBtn, bulkBtn, delQuizBtn);
+  btnGroup.append(previewBtn, exportBtn, batchFigBtn, bulkBtn, delQuizBtn);
   topActions.append(heading, btnGroup);
 
   const metaGrid = document.createElement('div');
@@ -1197,6 +1212,119 @@ connectBtn.addEventListener('click', async () => {
     const folder = await repo.connectFolder();
     showToast(`Connected to folder "${folder}". Loading course files...`, 'success');
     await loadWorkspaceData();
+
+/* ---------------- Quiz Export (Word .docx & Canvas QTI .zip) ---------------- */
+
+const exportStatusEl = document.getElementById('export-status');
+const exportDocxBtn = document.getElementById('export-docx-btn');
+const exportCanvasBtn = document.getElementById('export-canvas-btn');
+
+function openExportModal() {
+  const quiz = state.quizzes.get(state.activeQuizId);
+  if (!quiz) return;
+  exportStatusEl.textContent = '';
+  document.getElementById('export-quiz-title').textContent = `⬇ Export: ${quiz.title || 'Quiz'}`;
+  exportDialog.showModal();
+}
+
+document.getElementById('close-export-modal').addEventListener('click', () => exportDialog.close());
+
+exportDocxBtn.addEventListener('click', async () => {
+  const quiz = state.quizzes.get(state.activeQuizId);
+  if (!quiz) return;
+  exportDocxBtn.disabled = true;
+  exportCanvasBtn.disabled = true;
+  exportStatusEl.style.color = 'var(--ink-muted)';
+  exportStatusEl.textContent = 'Rendering figures & building Word document…';
+
+  try {
+    const blob = await exportQuizToDocx({
+      course: state.course,
+      quiz,
+      resolveImageUrl: (p) => repo.resolveImageUrl(p),
+      groupDuplicates: document.getElementById('export-group-dups').checked,
+      includeWordBank: document.getElementById('export-docx-wordbank').checked,
+      includeAnswerKey: document.getElementById('export-docx-key').checked,
+      onProgress: (msg) => { exportStatusEl.textContent = msg; },
+    });
+    const fname = `${slugify(quiz.title || quiz.id, 'quiz')}.docx`;
+    triggerDownload(blob, fname);
+    exportStatusEl.style.color = 'var(--success)';
+    exportStatusEl.textContent = `Downloaded ${fname}! Open directly in Microsoft Word or Google Docs.`;
+    showToast(`Exported ${fname}`, 'success');
+  } catch (err) {
+    exportStatusEl.style.color = 'var(--danger)';
+    exportStatusEl.textContent = `Word export failed: ${err.message}`;
+  } finally {
+    exportDocxBtn.disabled = false;
+    exportCanvasBtn.disabled = false;
+  }
+});
+
+exportCanvasBtn.addEventListener('click', async () => {
+  const quiz = state.quizzes.get(state.activeQuizId);
+  if (!quiz) return;
+  exportDocxBtn.disabled = true;
+  exportCanvasBtn.disabled = true;
+  exportStatusEl.style.color = 'var(--ink-muted)';
+
+  try {
+    const figureFormat = document.getElementById('export-canvas-fig-mode').value;
+    const quizType = document.getElementById('export-canvas-quiz-type').value;
+    const groupDuplicates = document.getElementById('export-group-dups').checked;
+    const includeMisspellings = document.getElementById('export-misspellings').checked;
+    const useAiMisspellings = document.getElementById('export-ai-misspellings').checked;
+
+    let aiMisspellingsMap = {};
+    if (useAiMisspellings && includeMisspellings) {
+      const { geminiApiKey, geminiModel } = loadStudioSettings();
+      if (!geminiApiKey) {
+        throw new Error('Add your Gemini API key in Studio Settings (or uncheck AI misspellings to use built-in spelling variants).');
+      }
+      const terms = [];
+      for (const it of quiz.items || []) {
+        if (it.type === 'figure') {
+          for (const lbl of it.labels || []) if (lbl.text) terms.push(lbl.text);
+        } else if (it.type === 'short-answer' && it.answer) {
+          terms.push(it.answer);
+        }
+      }
+      if (terms.length) {
+        exportStatusEl.textContent = `Asking Gemini for common student misspellings (${terms.length} terms)…`;
+        aiMisspellingsMap = await generateMisspellingsBatch({
+          apiKey: geminiApiKey,
+          model: geminiModel,
+          terms,
+        });
+      }
+    }
+
+    exportStatusEl.textContent = 'Rendering masked figures & building Canvas QTI 1.2 package…';
+    const blob = await exportQuizToCanvasQti({
+      course: state.course,
+      quiz,
+      resolveImageUrl: (p) => repo.resolveImageUrl(p),
+      figureFormat,
+      quizType,
+      groupDuplicates,
+      includeMisspellings,
+      aiMisspellingsMap,
+      onProgress: (msg) => { exportStatusEl.textContent = msg; },
+    });
+
+    const fname = `${slugify(quiz.title || quiz.id, 'quiz')}-canvas-qti.zip`;
+    triggerDownload(blob, fname);
+    exportStatusEl.style.color = 'var(--success)';
+    exportStatusEl.textContent = `Downloaded ${fname}! Import in Canvas → Settings → Import Course Content → QTI .zip file.`;
+    showToast(`Exported ${fname}`, 'success');
+  } catch (err) {
+    exportStatusEl.style.color = 'var(--danger)';
+    exportStatusEl.textContent = `Canvas export failed: ${err.message}`;
+  } finally {
+    exportDocxBtn.disabled = false;
+    exportCanvasBtn.disabled = false;
+  }
+});
   } catch (err) {
     if (err.name !== 'AbortError') {
       showToast(err.message, 'error');
@@ -1611,3 +1739,116 @@ batchRunBtn.addEventListener('click', async () => {
 });
 
 loadWorkspaceData();
+
+/* ---------------- Quiz Export (Word .docx & Canvas QTI .zip) ---------------- */
+
+const exportStatusEl = document.getElementById('export-status');
+const exportDocxBtn = document.getElementById('export-docx-btn');
+const exportCanvasBtn = document.getElementById('export-canvas-btn');
+
+function openExportModal() {
+  const quiz = state.quizzes.get(state.activeQuizId);
+  if (!quiz) return;
+  exportStatusEl.textContent = '';
+  document.getElementById('export-quiz-title').textContent = `⬇ Export: ${quiz.title || 'Quiz'}`;
+  exportDialog.showModal();
+}
+
+document.getElementById('close-export-modal').addEventListener('click', () => exportDialog.close());
+
+exportDocxBtn.addEventListener('click', async () => {
+  const quiz = state.quizzes.get(state.activeQuizId);
+  if (!quiz) return;
+  exportDocxBtn.disabled = true;
+  exportCanvasBtn.disabled = true;
+  exportStatusEl.style.color = 'var(--ink-muted)';
+  exportStatusEl.textContent = 'Rendering figures & building Word document…';
+
+  try {
+    const blob = await exportQuizToDocx({
+      course: state.course,
+      quiz,
+      resolveImageUrl: (p) => repo.resolveImageUrl(p),
+      groupDuplicates: document.getElementById('export-group-dups').checked,
+      includeWordBank: document.getElementById('export-docx-wordbank').checked,
+      includeAnswerKey: document.getElementById('export-docx-key').checked,
+      onProgress: (msg) => { exportStatusEl.textContent = msg; },
+    });
+    const fname = `${slugify(quiz.title || quiz.id, 'quiz')}.docx`;
+    triggerDownload(blob, fname);
+    exportStatusEl.style.color = 'var(--success)';
+    exportStatusEl.textContent = `Downloaded ${fname}! Open directly in Microsoft Word or Google Docs.`;
+    showToast(`Exported ${fname}`, 'success');
+  } catch (err) {
+    exportStatusEl.style.color = 'var(--danger)';
+    exportStatusEl.textContent = `Word export failed: ${err.message}`;
+  } finally {
+    exportDocxBtn.disabled = false;
+    exportCanvasBtn.disabled = false;
+  }
+});
+
+exportCanvasBtn.addEventListener('click', async () => {
+  const quiz = state.quizzes.get(state.activeQuizId);
+  if (!quiz) return;
+  exportDocxBtn.disabled = true;
+  exportCanvasBtn.disabled = true;
+  exportStatusEl.style.color = 'var(--ink-muted)';
+
+  try {
+    const figureFormat = document.getElementById('export-canvas-fig-mode').value;
+    const quizType = document.getElementById('export-canvas-quiz-type').value;
+    const groupDuplicates = document.getElementById('export-group-dups').checked;
+    const includeMisspellings = document.getElementById('export-misspellings').checked;
+    const useAiMisspellings = document.getElementById('export-ai-misspellings').checked;
+
+    let aiMisspellingsMap = {};
+    if (useAiMisspellings && includeMisspellings) {
+      const { geminiApiKey, geminiModel } = loadStudioSettings();
+      if (!geminiApiKey) {
+        throw new Error('Add your Gemini API key in Studio Settings (or uncheck AI misspellings to use built-in spelling variants).');
+      }
+      const terms = [];
+      for (const it of quiz.items || []) {
+        if (it.type === 'figure') {
+          for (const lbl of it.labels || []) if (lbl.text) terms.push(lbl.text);
+        } else if (it.type === 'short-answer' && it.answer) {
+          terms.push(it.answer);
+        }
+      }
+      if (terms.length) {
+        exportStatusEl.textContent = `Asking Gemini for common student misspellings (${terms.length} terms)…`;
+        aiMisspellingsMap = await generateMisspellingsBatch({
+          apiKey: geminiApiKey,
+          model: geminiModel,
+          terms,
+        });
+      }
+    }
+
+    exportStatusEl.textContent = 'Rendering masked figures & building Canvas QTI 1.2 package…';
+    const blob = await exportQuizToCanvasQti({
+      course: state.course,
+      quiz,
+      resolveImageUrl: (p) => repo.resolveImageUrl(p),
+      figureFormat,
+      quizType,
+      groupDuplicates,
+      includeMisspellings,
+      aiMisspellingsMap,
+      onProgress: (msg) => { exportStatusEl.textContent = msg; },
+    });
+
+    const fname = `${slugify(quiz.title || quiz.id, 'quiz')}-canvas-qti.zip`;
+    triggerDownload(blob, fname);
+    exportStatusEl.style.color = 'var(--success)';
+    exportStatusEl.textContent = `Downloaded ${fname}! Import in Canvas → Settings → Import Course Content → QTI .zip file.`;
+    showToast(`Exported ${fname}`, 'success');
+  } catch (err) {
+    exportStatusEl.style.color = 'var(--danger)';
+    exportStatusEl.textContent = `Canvas export failed: ${err.message}`;
+  } finally {
+    exportDocxBtn.disabled = false;
+    exportCanvasBtn.disabled = false;
+  }
+});
