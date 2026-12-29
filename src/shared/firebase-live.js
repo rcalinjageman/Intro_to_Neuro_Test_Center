@@ -52,7 +52,17 @@ export async function createFirestoreLiveClient(firebaseConfig) {
     const existing = appMod.getApps().find((a) => a.name === appName);
     const app = existing || appMod.initializeApp(firebaseConfig, appName);
     const auth = authMod.getAuth(app);
-    const db = fsMod.getFirestore(app);
+    // Force classic XHR long-polling so iOS Safari and strict campus Wi-Fi proxies
+    // never silently stall Firestore's HTTP/2 or Fetch streaming channel.
+    let db;
+    try {
+      db = fsMod.initializeFirestore(app, {
+        experimentalForceLongPolling: true,
+        useFetchStreams: false,
+      });
+    } catch {
+      db = fsMod.getFirestore(app);
+    }
     cachedFirebase = { app, auth, db };
     cachedConfigKey = key;
   }
@@ -103,6 +113,14 @@ export async function createFirestoreLiveClient(firebaseConfig) {
         currentPrompt: null,
         updatedAt: fsMod.serverTimestamp(),
       });
+    },
+
+    async getSessionOnce(roomCode) {
+      const ref = fsMod.doc(db, 'liveSessions', roomCode);
+      const snap = fsMod.getDocFromServer
+        ? await fsMod.getDocFromServer(ref).catch(() => fsMod.getDoc(ref))
+        : await fsMod.getDoc(ref);
+      return snap.exists() ? snap.data() : null;
     },
 
     subscribeSession(roomCode, onData, onError) {
@@ -215,6 +233,10 @@ export function createDemoLiveClient() {
       writeJson(sessionKey(roomCode), { ...prev, status: 'closed', acceptingResponses: false, currentPrompt: null });
       notifySession(roomCode);
       channel.postMessage({ type: 'session', roomCode });
+    },
+
+    async getSessionOnce(roomCode) {
+      return readJson(sessionKey(roomCode), null);
     },
 
     subscribeSession(roomCode, onData) {

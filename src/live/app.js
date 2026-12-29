@@ -657,26 +657,83 @@ async function startStudentJoin(roomCode, useDemo) {
     myPin: null,
     submitted: false,
     submitting: false,
+    syncing: false,
     unsub: null,
+    reconnectTimer: null,
   };
 
-  jState.unsub = client.subscribeSession(
-    roomCode,
-    (data) => {
-      if (data && data.stepId !== jState.lastStepId) {
-        jState.lastStepId = data.stepId;
-        jState.myOptionId = null;
-        jState.myText = '';
-        jState.myPin = null;
-        jState.submitted = false;
-      }
-      jState.session = data;
-      renderStudentJoin();
-    },
-    (err) => {
-      showToast(`Connection error: ${err.message}`, 'error');
+  function applySessionUpdate(data) {
+    const stepChanged = Boolean(data && data.stepId !== jState.lastStepId);
+    if (stepChanged) {
+      jState.lastStepId = data.stepId;
+      jState.myOptionId = null;
+      jState.myText = '';
+      jState.myPin = null;
+      jState.submitted = false;
     }
-  );
+    jState.session = data;
+    renderStudentJoin();
+    if (stepChanged) {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+  }
+
+  function attachListener() {
+    if (jState.unsub) {
+      jState.unsub();
+      jState.unsub = null;
+    }
+    jState.unsub = client.subscribeSession(
+      roomCode,
+      (data) => applySessionUpdate(data),
+      () => {
+        // Silently re-establish listener if mobile Safari/Wi-Fi drops the channel
+        if (jState.reconnectTimer) clearTimeout(jState.reconnectTimer);
+        jState.reconnectTimer = setTimeout(() => {
+          attachListener();
+          refreshFromServer(false);
+        }, 2000);
+      }
+    );
+  }
+
+  async function refreshFromServer(showFeedback = false) {
+    if (!client.getSessionOnce || jState.syncing) return;
+    jState.syncing = true;
+    try {
+      const fresh = await client.getSessionOnce(roomCode);
+      applySessionUpdate(fresh);
+      if (showFeedback) showToast('Synced to latest slide.', 'success');
+    } catch {
+      if (showFeedback) showToast('Could not reach server. Check Wi-Fi.', 'error');
+    } finally {
+      jState.syncing = false;
+    }
+  }
+
+  const onWake = () => {
+    if (document.visibilityState === 'visible') {
+      attachListener();
+      refreshFromServer(false);
+    }
+  };
+  const onOnline = () => {
+    attachListener();
+    refreshFromServer(false);
+  };
+  document.addEventListener('visibilitychange', onWake);
+  window.addEventListener('pageshow', onOnline);
+  window.addEventListener('online', onOnline);
+
+  function cleanupJoin() {
+    if (jState.unsub) jState.unsub();
+    if (jState.reconnectTimer) clearTimeout(jState.reconnectTimer);
+    document.removeEventListener('visibilitychange', onWake);
+    window.removeEventListener('pageshow', onOnline);
+    window.removeEventListener('online', onOnline);
+  }
+
+  attachListener();
 
   async function sendVote(payload) {
     if (!jState.session || jState.session.status !== 'open' || !jState.session.acceptingResponses || jState.session.revealed) {
@@ -717,7 +774,7 @@ async function startStudentJoin(roomCode, useDemo) {
       back.style.marginTop = '14px';
       back.textContent = 'Enter Another Code';
       back.addEventListener('click', () => {
-        if (jState.unsub) jState.unsub();
+        cleanupJoin();
         renderLanding();
       });
       card.append(h, p, back);
@@ -731,10 +788,28 @@ async function startStudentJoin(roomCode, useDemo) {
     statusBar.className = 'join-status-bar';
     const leftS = document.createElement('span');
     leftS.textContent = `Room ${s.roomCode} • ${s.quizTitle || 'Live Review'}`;
+
+    const rightWrap = document.createElement('div');
+    rightWrap.style.display = 'flex';
+    rightWrap.style.alignItems = 'center';
+    rightWrap.style.gap = '6px';
+
     const rightS = document.createElement('span');
     rightS.className = 'badge badge-accent tabular';
     rightS.textContent = s.status === 'closed' ? 'Session Ended' : `Q ${(s.stepIndex ?? 0) + 1} / ${s.totalSteps || 1}`;
-    statusBar.append(leftS, rightS);
+
+    const syncBtn = document.createElement('button');
+    syncBtn.type = 'button';
+    syncBtn.className = 'btn btn-ghost btn-sm';
+    syncBtn.style.minHeight = '28px';
+    syncBtn.style.padding = '2px 7px';
+    syncBtn.title = 'Refresh current slide';
+    syncBtn.setAttribute('aria-label', 'Refresh current slide');
+    syncBtn.textContent = '↻';
+    syncBtn.addEventListener('click', () => refreshFromServer(true));
+
+    rightWrap.append(rightS, syncBtn);
+    statusBar.append(leftS, rightWrap);
     shell.appendChild(statusBar);
 
     if (s.status === 'closed' || !s.currentPrompt) {
