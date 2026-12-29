@@ -1,0 +1,74 @@
+{
+  "schemaVersion": 1,
+  "id": "behavioral-neuroscience",
+  "title": "Introduction to Neuroscience",
+  "code": "PSYC/NEUR/NSC 105",
+  "instructor": "",
+  "term": "",
+  "description": "This site will help you self-test for Intro to Neuro.  Self-testing is scientifically proven to be one of the best ways to learn new material.  Self-testing helps *even when you struggle to answer the questions*, as this gives a marker to your brain to remember the answer once you see it.",
+  "attributionPresets": [
+    {
+      "id": "kirby-2024",
+      "name": "Kirby et al. (2024) — Intro to Behavioral Neuroscience",
+      "citation": "Kirby, E. D., Glenn, M. J., Sandstrom, N. J., & Williams, C. L. (2024). Introduction to Behavioral Neuroscience. OpenStax.",
+      "license": "CC BY 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "sourceUrl": "https://openstax.org/details/books/introduction-behavioral-neuroscience"
+    }
+  ],
+  "chapters": [
+    {
+      "id": "ch-1",
+      "number": 1,
+      "title": "Structure and Function of the Nervous System",
+      "description": "All about neurons, glia, and the gross anatomy of the nervous system",
+      "quizzes": [
+        {
+          "id": "ch1-part1",
+          "title": "Chapter 1, Part 1",
+          "file": "data/quizzes/ch1-part1.json",
+          "description": "Quiz on chapter 1, sections 1.1 and 1.2",
+          "itemCount": 10,
+          "figureCount": 7
+        }
+      ]
+    },
+    {
+      "id": "ch-2",
+      "number": 2,
+      "title": "Neurophysiology",
+      "description": "How neurons communicate with each otehr",
+      "quizzes": [
+        {
+          "id": "ch2-cortical-overview",
+          "title": "Cortical Lobes & Core Functions",
+          "file": "data/quizzes/ch2-cortical-overview.json",
+          "description": "Practice cortical lobe locations and review core functional associations.",
+          "itemCount": 4,
+          "figureCount": 1
+        }
+      ]
+    },
+    {
+      "id": "ch-3-ebi",
+      "number": 3,
+      "title": "Basic Neurochemistry",
+      "description": "",
+      "quizzes": []
+    },
+    {
+      "id": "ch-4-mmp",
+      "number": 12,
+      "title": "Stress",
+      "description": "",
+      "quizzes": []
+    },
+    {
+      "id": "ch-5-xcp",
+      "number": 13,
+      "title": "Emotion and Mood",
+      "description": "",
+      "quizzes": []
+    }
+  ]
+}

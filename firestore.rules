@@ -1,0 +1,285 @@
+rules_version = '2';
+
+// ===============================================================
+// Assumed Data Model
+// ===============================================================
+//
+// Authentication Model:
+//   - Both instructor (host/presenter) and students authenticate
+//     invisibly via Firebase Anonymous Authentication (request.auth != null).
+//   - No user accounts, emails, display names, or other PII are stored.
+//
+// Collection: liveSessions
+// Document ID: {roomCode} (4..8 uppercase alphanumeric characters: ^[A-Z0-9]{4,8}$)
+// Fields (strict schema, all 14 keys required):
+//   - roomCode: string (required, immutable, matches path param & ^[A-Z0-9]{4,8}$)
+//   - hostUid: string (required, immutable, 1..128 chars, equals creator's auth.uid)
+//   - courseId: string (required, 1..120 chars)
+//   - quizTitle: string (required, 1..200 chars)
+//   - status: string (required, 'open' | 'closed'; must be 'open' on create)
+//   - stepIndex: int (required, 0..500)
+//   - totalSteps: int (required, 1..500)
+//   - stepId: string (required, 1..80 chars)
+//   - revealed: bool (required)
+//   - acceptingResponses: bool (required)
+//   - currentPrompt: map (max 30 keys) | null (null only allowed when status == 'closed')
+//   - revealedResult: map (max 30 keys) | null
+//   - createdAt: timestamp (required, immutable)
+//   - updatedAt: timestamp (required)
+//
+// Subcollection: liveSessions/{roomCode}/steps/{stepId}/responses
+// Document ID: {uid} (student's Anonymous Auth UID; max 1 vote per student per step)
+// Fields (strict schema, all 6 keys required):
+//   - uid: string (required, immutable, 1..128 chars, matches path param & request.auth.uid)
+//   - kind: string (required, 'option' | 'text' | 'pin')
+//   - optionId: string (0..40 chars) | null (must be non-empty 1..40 chars when kind == 'option')
+//   - text: string (0..200 chars) | null (must be non-empty 1..200 chars when kind == 'text')
+//   - pin: map { x: number (0..1), y: number (0..1) } | null (must be valid map when kind == 'pin')
+//   - updatedAt: timestamp (required)
+//
+// ===============================================================
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // ===============================================================
+    // Helper Functions
+    // ===============================================================
+
+    // Check if the caller is signed in (including Anonymous Auth)
+    function isAuthenticated() {
+      return request.auth != null;
+    }
+
+    // Check if the caller's UID matches the given userId
+    function isOwner(userId) {
+      return isAuthenticated() && request.auth.uid == userId;
+    }
+
+    // Check if the caller owns the existing document via its uid field
+    function isDocOwner() {
+      return isAuthenticated() && request.auth.uid == resource.data.uid;
+    }
+
+    // Verify uid matches caller on create
+    function uidUnchanged() {
+      return !('uid' in request.resource.data) ||
+             request.resource.data.uid == request.auth.uid;
+    }
+
+    // Ensure uid field is not modified on update
+    function uidNotModified() {
+      return !('uid' in request.resource.data) ||
+             request.resource.data.uid == resource.data.uid;
+    }
+
+    // Validate that the incoming document contains all required fields
+    function hasRequiredFields(fields) {
+      return request.resource.data.keys().hasAll(fields);
+    }
+
+    // Validate that the incoming document contains only allowed fields
+    function hasOnlyAllowedFields(fields) {
+      return request.resource.data.keys().hasOnly(fields);
+    }
+
+    // Ensure none of the listed immutable fields are modified on update
+    function areImmutableFieldsUnchanged(fields) {
+      return !request.resource.data.diff(resource.data).affectedKeys().hasAny(fields);
+    }
+
+    // Validate a string's type and inclusive length bounds
+    function isValidString(val, minLen, maxLen) {
+      return val is string &&
+             val.size() >= minLen &&
+             val.size() <= maxLen;
+    }
+
+    // Validate a nullable string's type and inclusive length bounds
+    function isNullableString(val, minLen, maxLen) {
+      return val == null || isValidString(val, minLen, maxLen);
+    }
+
+    // Validate room code format (4 to 8 uppercase alphanumeric characters)
+    function isValidRoomCode(code) {
+      return code is string &&
+             code.size() >= 4 &&
+             code.size() <= 8 &&
+             code.matches('^[A-Z0-9]{4,8}$');
+    }
+
+    // Validate normalized pin coordinates { x: 0..1, y: 0..1 }
+    function isValidPin(pin) {
+      return pin is map &&
+             pin.keys().hasOnly(['x', 'y']) &&
+             pin.keys().hasAll(['x', 'y']) &&
+             pin.x is number && pin.x >= 0 && pin.x <= 1 &&
+             pin.y is number && pin.y >= 0 && pin.y <= 1;
+    }
+
+    // Reference helper for parent live session document
+    function sessionPath(roomCode) {
+      return /databases/$(database)/documents/liveSessions/$(roomCode);
+    }
+
+    // Check if parent live session exists
+    function sessionExists(roomCode) {
+      return exists(sessionPath(roomCode));
+    }
+
+    // Fetch parent live session document
+    function getSession(roomCode) {
+      return get(sessionPath(roomCode));
+    }
+
+    // Check if caller is the host of a session document already in context
+    function isSessionHostData(sessionData) {
+      return isAuthenticated() &&
+             sessionData.hostUid == request.auth.uid;
+    }
+
+    // Check if caller is the host of the parent live session
+    function isSessionHost(roomCode) {
+      return isAuthenticated() &&
+             sessionExists(roomCode) &&
+             getSession(roomCode).data.hostUid == request.auth.uid;
+    }
+
+    // Check if the parent session state permits responses for the target stepId
+    function isAcceptingStepData(sessionData, stepId) {
+      return sessionData.status == 'open' &&
+             sessionData.acceptingResponses == true &&
+             sessionData.revealed == false &&
+             sessionData.stepId == stepId;
+    }
+
+    // Verify parent session exists and is actively accepting responses for stepId
+    function isSessionAcceptingStep(roomCode, stepId) {
+      return sessionExists(roomCode) &&
+             isAcceptingStepData(getSession(roomCode).data, stepId);
+    }
+
+    // ===============================================================
+    // Domain Validators (Used in BOTH create and update)
+    // ===============================================================
+
+    function isValidLiveSession(data, roomCode) {
+      let allowedKeys = [
+        'roomCode',
+        'hostUid',
+        'courseId',
+        'quizTitle',
+        'status',
+        'stepIndex',
+        'totalSteps',
+        'stepId',
+        'revealed',
+        'acceptingResponses',
+        'currentPrompt',
+        'revealedResult',
+        'createdAt',
+        'updatedAt'
+      ];
+      return hasOnlyAllowedFields(allowedKeys) &&
+             hasRequiredFields(allowedKeys) &&
+             isValidRoomCode(roomCode) &&
+             data.roomCode == roomCode &&
+             isValidString(data.hostUid, 1, 128) &&
+             isValidString(data.courseId, 1, 120) &&
+             isValidString(data.quizTitle, 1, 200) &&
+             data.status in ['open', 'closed'] &&
+             data.stepIndex is int && data.stepIndex >= 0 && data.stepIndex <= 500 &&
+             data.totalSteps is int && data.totalSteps >= 1 && data.totalSteps <= 500 &&
+             isValidString(data.stepId, 1, 80) &&
+             data.revealed is bool &&
+             data.acceptingResponses is bool &&
+             ((data.currentPrompt is map && data.currentPrompt.size() <= 30) ||
+              (data.status == 'closed' && data.currentPrompt == null)) &&
+             (data.revealedResult == null ||
+              (data.revealedResult is map && data.revealedResult.size() <= 30)) &&
+             data.createdAt is timestamp &&
+             data.updatedAt is timestamp;
+    }
+
+    function isValidStepResponse(data, uid) {
+      let allowedKeys = [
+        'uid',
+        'kind',
+        'optionId',
+        'text',
+        'pin',
+        'updatedAt'
+      ];
+      return hasOnlyAllowedFields(allowedKeys) &&
+             hasRequiredFields(allowedKeys) &&
+             isValidString(data.uid, 1, 128) &&
+             data.uid == uid &&
+             data.uid == request.auth.uid &&
+             data.kind in ['option', 'text', 'pin'] &&
+             isNullableString(data.optionId, 0, 40) &&
+             isNullableString(data.text, 0, 200) &&
+             (data.pin == null || isValidPin(data.pin)) &&
+             ((data.kind == 'option' && isValidString(data.optionId, 1, 40)) ||
+              (data.kind == 'text' && isValidString(data.text, 1, 200)) ||
+              (data.kind == 'pin' && isValidPin(data.pin))) &&
+             data.updatedAt is timestamp;
+    }
+
+    // ===============================================================
+    // Collection Rules
+    // ===============================================================
+
+    match /liveSessions/{roomCode} {
+      // Any authenticated client with the room code can subscribe to the active slide
+      allow get: if isAuthenticated();
+
+      // Prevent enumerating active classrooms
+      allow list: if false;
+
+      // Instructor creates a new open session bound to their own Anonymous Auth UID
+      allow create: if isAuthenticated() &&
+                       isValidLiveSession(request.resource.data, roomCode) &&
+                       request.resource.data.hostUid == request.auth.uid &&
+                       request.resource.data.status == 'open';
+
+      // Only the session host can update slide state, keeping identity & creation metadata immutable
+      allow update: if isSessionHostData(resource.data) &&
+                       isValidLiveSession(request.resource.data, roomCode) &&
+                       areImmutableFieldsUnchanged(['hostUid', 'roomCode', 'createdAt']);
+
+      // Only the session host can delete the session
+      allow delete: if isSessionHostData(resource.data);
+
+      // Anonymous student responses scoped to a specific step
+      match /steps/{stepId}/responses/{uid} {
+        // Students can read only their own response; host can read any response in their room
+        allow get: if isOwner(uid) || isSessionHost(roomCode);
+
+        // Only the session host can list responses to aggregate class vote distributions
+        allow list: if isSessionHost(roomCode);
+
+        // Students can submit one response keyed by their own UID while the step is open and unrevealed
+        allow create: if isOwner(uid) &&
+                         uidUnchanged() &&
+                         isSessionAcceptingStep(roomCode, stepId) &&
+                         isValidStepResponse(request.resource.data, uid);
+
+        // Students can revise their own response while polling remains open on the active step
+        allow update: if isOwner(uid) &&
+                         isDocOwner() &&
+                         uidNotModified() &&
+                         areImmutableFieldsUnchanged(['uid']) &&
+                         isSessionAcceptingStep(roomCode, stepId) &&
+                         isValidStepResponse(request.resource.data, uid);
+
+        // Only the session host can delete responses for cleanup
+        allow delete: if isSessionHost(roomCode);
+      }
+    }
+
+    // Default deny for all other paths
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}

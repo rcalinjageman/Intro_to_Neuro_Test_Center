@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Instructor Studio — Course Self-Tests</title>
+  <link rel="stylesheet" href="src/styles/tokens.css" />
+  <link rel="stylesheet" href="src/styles/components.css" />
+  <link rel="stylesheet" href="src/styles/viewer.css" />
+  <link rel="stylesheet" href="src/styles/student.css" />
+  <link rel="stylesheet" href="src/styles/studio.css" />
+</head>
+<body>
+  <header class="app-header">
+    <div class="app-header-inner" style="max-width: 1360px;">
+      <div class="brand-group">
+        <div class="brand-mark" aria-hidden="true">IS</div>
+        <div class="brand-text">
+          <div class="brand-title">Instructor Studio</div>
+          <div class="brand-subtitle">Rapid figure occlusion &amp; quiz authoring</div>
+        </div>
+      </div>
+
+      <div class="header-actions">
+        <span id="folder-status-pill" class="folder-status-pill">Not Connected</span>
+        <button id="connect-folder-btn" type="button" class="btn btn-sm">Open Local Repo Folder</button>
+        <button id="open-settings-btn" type="button" class="btn btn-sm">Gemini AI Key</button>
+        <button id="save-all-btn" type="button" class="btn btn-primary btn-sm">Save Changes</button>
+        <a href="live.html" class="btn btn-soft btn-sm">Live Review ↗</a>
+        <a href="index.html" class="btn btn-ghost btn-sm">Student View ↗</a>
+      </div>
+    </div>
+  </header>
+
+  <div class="studio-shell">
+    <aside id="studio-sidebar" class="studio-sidebar" aria-label="Course structure"></aside>
+    <main id="studio-main" class="studio-main"></main>
+  </div>
+
+  <!-- Gemini Settings Modal -->
+  <dialog id="settings-modal" class="modal" aria-labelledby="settings-title">
+    <form id="settings-form" method="dialog">
+      <div class="modal-header">
+        <h2 id="settings-title" style="font-size: 1.15rem;">Gemini AI Settings</h2>
+        <button id="close-settings-modal" type="button" class="btn btn-ghost btn-sm" aria-label="Close">✕</button>
+      </div>
+      <div class="modal-body">
+        <div class="feedback-box is-correct" style="font-size: 0.85rem;">
+          <strong>Private to your browser only</strong>
+          <span>Your Gemini API key is stored strictly in your local browser storage and is NEVER written into your GitHub repository.</span>
+        </div>
+        <div class="field">
+          <label for="gemini-api-key-input">Gemini API Key</label>
+          <input id="gemini-api-key-input" type="password" class="input" placeholder="AIza..." autocomplete="off" />
+          <span class="field-hint">
+            Generate or manage your key in <a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener noreferrer">Google AI Studio ↗</a>.
+          </span>
+        </div>
+        <div class="field">
+          <label for="gemini-model-input">Gemini Model</label>
+          <div style="display: flex; gap: 8px; flex-wrap: wrap;">
+            <input id="gemini-model-input" type="text" class="input" value="gemini-3.6-flash" style="flex: 1; min-width: 190px;" />
+            <button id="fetch-models-btn" type="button" class="btn btn-sm">Fetch Available Models</button>
+          </div>
+          <select id="gemini-model-picker" class="select" style="display: none; margin-top: 6px;"></select>
+          <span class="field-hint">Try <code>gemini-3.6-flash</code>, <code>gemini-3.5-flash</code>, or <code>gemini-3.1-flash-lite</code> if one model is under heavy load.</span>
+        </div>
+        <div style="display: flex; align-items: center; gap: 10px; flex-wrap: wrap;">
+          <button id="test-gemini-key-btn" type="button" class="btn btn-soft btn-sm">Test Connection</button>
+          <span id="gemini-test-status" style="font-size: 0.85rem; font-weight: 600;"></span>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button type="submit" class="btn btn-primary">Save Settings</button>
+      </div>
+    </form>
+  </dialog>
+
+  <!-- Bulk AI Question Import Modal -->
+  <dialog id="bulk-import-modal" class="modal" aria-labelledby="bulk-import-title">
+    <form id="bulk-import-form" method="dialog">
+      <div class="modal-header">
+        <h2 id="bulk-import-title" style="font-size: 1.15rem;">✨ AI Bulk Import Questions</h2>
+        <button id="close-bulk-modal" type="button" class="btn btn-ghost btn-sm" aria-label="Close">✕</button>
+      </div>
+      <div class="modal-body">
+        <p style="font-size: 0.88rem; color: var(--ink-muted);">
+          Paste questions from Word, Google Docs, slides, or a vocab list. Gemini will format them into Multiple Choice, Short-Answer Recall, and Matching items—automatically locking choice order for "All of the above" questions.
+        </p>
+        <div class="field">
+          <label for="bulk-import-text">Raw Quiz Text</label>
+          <textarea id="bulk-import-text" class="textarea" style="min-height: 210px;" placeholder="1. Which structure connects the third and fourth ventricles?&#10;A. Central canal&#10;B. Cerebral aqueduct *&#10;C. Corpus callosum&#10;D. Foramen of Monro&#10;&#10;2. What fluid fills the ventricular system? Answer: Cerebrospinal fluid (CSF)"></textarea>
+        </div>
+        <div id="bulk-import-status" style="font-size: 0.86rem; font-weight: 600;"></div>
+      </div>
+      <div class="modal-footer">
+        <button id="bulk-import-submit" type="submit" class="btn btn-primary">Parse &amp; Add to Quiz</button>
+      </div>
+    </form>
+  </dialog>
+
+  <!-- Batch Figure Upload & Auto-Detect Modal -->
+  <dialog id="batch-figures-modal" class="modal" aria-labelledby="batch-figures-title">
+    <div class="modal-header">
+      <h2 id="batch-figures-title" style="font-size: 1.15rem;">⚡ Batch Upload Figures</h2>
+      <button id="close-batch-modal" type="button" class="btn btn-ghost btn-sm" aria-label="Close">✕</button>
+    </div>
+    <div class="modal-body">
+      <p style="font-size: 0.88rem; color: var(--ink-muted);">
+        Drop or select multiple textbook figures at once. Each image will be flattened onto white, compressed to WebP, tagged with your chosen CC preset, and optionally run through Gemini Auto-Detect so you can review them back-to-back.
+      </p>
+
+      <div id="batch-dropzone" class="upload-dropzone" style="padding: 22px 16px;">
+        <div style="font-size: 1.6rem;">🖼️</div>
+        <strong>Drop multiple figure images here, or click to select files</strong>
+        <span style="font-size: 0.82rem; color: var(--ink-muted);">PNG, JPG, or WebP • Select as many figures as you need</span>
+        <input id="batch-file-input" type="file" accept="image/*" multiple style="display: none;" />
+      </div>
+
+      <div class="editor-grid-2">
+        <div class="field">
+          <label for="batch-preset-select">CC Attribution Preset (applied to all)</label>
+          <select id="batch-preset-select" class="select"></select>
+        </div>
+        <div class="field" style="justify-content: flex-end;">
+          <label class="checkbox-row" style="min-height: 40px;">
+            <input id="batch-autodetect-cb" type="checkbox" checked />
+            <span>✨ Run Gemini Auto-Detect on each figure</span>
+          </label>
+        </div>
+      </div>
+
+      <div id="batch-file-list" class="batch-file-list"></div>
+      <div id="batch-summary-status" style="font-size: 0.86rem; font-weight: 600;"></div>
+    </div>
+    <div class="modal-footer">
+      <button id="batch-clear-btn" type="button" class="btn btn-ghost btn-sm">Clear List</button>
+      <button id="batch-run-btn" type="button" class="btn btn-primary" disabled>Upload &amp; Process Figures</button>
+    </div>
+  </dialog>
+
+  <!-- Live Student Preview Modal -->
+  <dialog id="preview-modal" class="modal modal-wide" aria-labelledby="preview-modal-title">
+    <div class="modal-header">
+      <h2 id="preview-modal-title" style="font-size: 1.1rem;">Student Preview</h2>
+      <button id="close-preview-modal" type="button" class="btn btn-ghost btn-sm" aria-label="Close">✕</button>
+    </div>
+    <div id="preview-modal-body" class="modal-body"></div>
+  </dialog>
+
+  <div id="toast-stack" class="toast-stack" aria-live="polite"></div>
+
+  <script type="module" src="src/studio/app.js"></script>
+</body>
+</html>

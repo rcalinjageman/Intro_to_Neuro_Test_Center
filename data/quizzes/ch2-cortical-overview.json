@@ -1,0 +1,115 @@
+{
+  "schemaVersion": 1,
+  "id": "ch2-cortical-overview",
+  "title": "Cortical Lobes & Core Functions",
+  "chapterId": "ch-2",
+  "description": "Practice cortical lobe locations and review core functional associations.",
+  "shuffleQuestions": true,
+  "items": [
+    {
+      "id": "fig-cortical-lobes",
+      "type": "figure",
+      "title": "Major Lobes & Hindbrain Structures (Lateral View)",
+      "prompt": "Identify the four cortical lobes plus the cerebellum and brainstem.",
+      "image": "assets/images/cortical-lobes-demo.svg",
+      "naturalWidth": 900,
+      "naturalHeight": 520,
+      "maskStyle": "solid",
+      "interactionStyle": "occlusion",
+      "attribution": {
+        "presetId": "",
+        "figureTitle": "Schematic Lateral View of Cerebral Lobes (Starter Example)",
+        "citation": "Course Starter Diagram",
+        "sourceUrl": "",
+        "license": "CC0 1.0",
+        "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "modifications": ""
+      },
+      "labels": [
+        {
+          "id": "lbl-frontal",
+          "text": "Frontal lobe",
+          "aliases": ["frontal"],
+          "hint": "Anterior-most lobe involved in executive control and motor output.",
+          "note": "Houses primary motor cortex and prefrontal cortex.",
+          "box": { "x": 0.032, "y": 0.105, "w": 0.155, "h": 0.068 }
+        },
+        {
+          "id": "lbl-parietal",
+          "text": "Parietal lobe",
+          "aliases": ["parietal"],
+          "hint": "Superior-posterior lobe processing somatosensory and spatial info.",
+          "note": "Contains primary somatosensory cortex just posterior to the central sulcus.",
+          "box": { "x": 0.752, "y": 0.105, "w": 0.165, "h": 0.068 }
+        },
+        {
+          "id": "lbl-occipital",
+          "text": "Occipital lobe",
+          "aliases": ["occipital"],
+          "hint": "Most posterior lobe dedicated to visual processing.",
+          "note": "Contains primary visual cortex (V1).",
+          "box": { "x": 0.818, "y": 0.486, "w": 0.17, "h": 0.068 }
+        },
+        {
+          "id": "lbl-temporal",
+          "text": "Temporal lobe",
+          "aliases": ["temporal"],
+          "hint": "Lateral lobe involved in hearing, language comprehension, and memory.",
+          "note": "Contains primary auditory cortex and medial structures like the hippocampus.",
+          "box": { "x": 0.058, "y": 0.764, "w": 0.185, "h": 0.068 }
+        },
+        {
+          "id": "lbl-cerebellum",
+          "text": "Cerebellum",
+          "aliases": ["little brain"],
+          "hint": "Posterior hindbrain structure essential for motor coordination and timing.",
+          "note": "Contains more neurons than the rest of the brain combined.",
+          "box": { "x": 0.812, "y": 0.798, "w": 0.155, "h": 0.068 }
+        },
+        {
+          "id": "lbl-brainstem",
+          "text": "Brainstem",
+          "aliases": ["brain stem"],
+          "hint": "Connects the brain to the spinal cord and regulates vital autonomic functions.",
+          "note": "Comprises the midbrain, pons, and medulla oblongata.",
+          "box": { "x": 0.30, "y": 0.885, "w": 0.135, "h": 0.068 }
+        }
+      ]
+    },
+    {
+      "id": "q-cort-1",
+      "type": "matching",
+      "prompt": "Match each cortical lobe with its primary sensory or motor association.",
+      "pairs": [
+        { "id": "p1", "term": "Occipital lobe", "definition": "Primary visual processing (V1)" },
+        { "id": "p2", "term": "Parietal lobe", "definition": "Primary somatosensory & spatial processing" },
+        { "id": "p3", "term": "Temporal lobe", "definition": "Primary auditory processing & object recognition" },
+        { "id": "p4", "term": "Frontal lobe", "definition": "Primary motor control & executive function" }
+      ],
+      "explanation": "Each cortical lobe specializes in distinct primary sensory, motor, and association functions."
+    },
+    {
+      "id": "q-cort-2",
+      "type": "short-answer",
+      "prompt": "Which major sulcus separates the frontal lobe from the parietal lobe?",
+      "answer": "Central sulcus",
+      "aliases": ["fissure of rolando", "rolandic fissure"],
+      "hint": "Runs roughly down the middle between motor and somatosensory cortex.",
+      "explanation": "The central sulcus divides the precentral gyrus (frontal) from the postcentral gyrus (parietal)."
+    },
+    {
+      "id": "q-cort-3",
+      "type": "mcq",
+      "prompt": "Primary visual cortex (V1) is located in which cortical lobe?",
+      "options": [
+        { "id": "opt-1", "text": "Occipital lobe" },
+        { "id": "opt-2", "text": "Temporal lobe" },
+        { "id": "opt-3", "text": "Parietal lobe" },
+        { "id": "opt-4", "text": "Frontal lobe" }
+      ],
+      "correctOptionId": "opt-1",
+      "shuffleOptions": true,
+      "explanation": "Visual signals from the lateral geniculate nucleus (LGN) project to primary visual cortex in the occipital lobe."
+    }
+  ]
+}

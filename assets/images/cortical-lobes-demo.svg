@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 520" width="900" height="520">
+  <rect width="900" height="520" fill="#ffffff" />
+  <!-- Stylized lateral view of cerebral cortex lobes -->
+  <g stroke="#243447" stroke-width="3" stroke-linejoin="round">
+    <!-- Frontal Lobe -->
+    <path d="M 195 290 C 175 215, 225 110, 355 95 C 405 90, 445 96, 468 110 C 455 170, 438 228, 412 278 C 350 286, 265 304, 195 290 Z" fill="#dbeafe" />
+    <!-- Parietal Lobe -->
+    <path d="M 468 110 C 548 102, 622 130, 668 182 C 632 222, 608 248, 578 268 C 518 266, 462 270, 412 278 C 438 228, 455 170, 468 110 Z" fill="#dcfce7" />
+    <!-- Occipital Lobe -->
+    <path d="M 668 182 C 708 230, 712 302, 672 344 C 638 358, 600 356, 566 340 C 574 314, 578 290, 578 268 C 608 248, 632 222, 668 182 Z" fill="#fef3c7" />
+    <!-- Temporal Lobe -->
+    <path d="M 326 286 C 392 278, 494 266, 578 268 C 578 296, 574 322, 566 340 C 510 368, 405 376, 336 344 C 304 326, 304 294, 326 286 Z" fill="#fce7f3" />
+    <!-- Cerebellum -->
+    <path d="M 556 350 C 606 352, 658 354, 668 386 C 674 416, 628 442, 574 434 C 538 426, 526 382, 556 350 Z" fill="#e2e8f0" />
+    <!-- Brainstem -->
+    <path d="M 484 362 C 512 362, 536 368, 544 390 C 548 424, 544 456, 542 478 L 492 478 C 490 444, 480 398, 484 362 Z" fill="#ede9fe" />
+  </g>
+  <!-- Leader lines -->
+  <g stroke="#1e293b" stroke-width="2" fill="none">
+    <polyline points="275,165 205,72 175,72" />
+    <polyline points="562,152 630,72 675,72" />
+    <polyline points="670,270 735,270" />
+    <polyline points="420,335 280,415 225,415" />
+    <polyline points="620,405 705,432 730,432" />
+    <polyline points="508,448 430,478 395,478" />
+  </g>
+  <!-- Labels -->
+  <g font-family="Inter, Segoe UI, Arial, sans-serif" font-size="21" font-weight="700" fill="#131c26">
+    <text x="38" y="79">Frontal lobe</text>
+    <text x="684" y="79">Parietal lobe</text>
+    <text x="744" y="277">Occipital lobe</text>
+    <text x="62" y="422">Temporal lobe</text>
+    <text x="738" y="439">Cerebellum</text>
+    <text x="278" y="485">Brainstem</text>
+  </g>
+</svg>

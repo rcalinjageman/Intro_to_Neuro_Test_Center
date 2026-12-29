@@ -1,0 +1,263 @@
+/* Interactive Zoom/Pan Figure Viewport & Occlusion Boxes */
+
+.figure-card {
+  background: var(--bg-surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  box-shadow: var(--shadow-sm);
+  display: flex;
+  flex-direction: column;
+}
+
+.figure-viewport {
+  position: relative;
+  width: 100%;
+  min-height: 300px;
+  max-height: 68vh;
+  background: #ffffff; /* Always pure white so transparent black-ink textbook figures stay crisp */
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  touch-action: none;
+  user-select: none;
+}
+
+.figure-viewport.is-zoomed {
+  cursor: grab;
+}
+
+.figure-viewport.is-panning {
+  cursor: grabbing;
+}
+
+.figure-stage {
+  position: relative;
+  display: inline-block;
+  max-width: 100%;
+  max-height: 68vh;
+  transform-origin: 0 0;
+  will-change: transform;
+  background: #ffffff;
+}
+
+.figure-img {
+  display: block;
+  max-width: 100%;
+  max-height: 68vh;
+  width: auto;
+  height: auto;
+  pointer-events: none;
+  user-select: none;
+}
+
+.figure-overlay {
+  position: absolute;
+  inset: 0;
+}
+
+/* Non-quiz Cover / Redact Masks (Student View: clean, seamless, non-interactive) */
+.figure-cover {
+  position: absolute;
+  pointer-events: none;
+  z-index: 2;
+  border-radius: 3px;
+}
+
+/* Floating zoom toolbar */
+.viewport-controls {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  z-index: 15;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  padding: 4px;
+  border-radius: var(--radius-pill);
+  background: rgba(255, 255, 255, 0.92);
+  border: 1px solid var(--border);
+  box-shadow: var(--shadow-sm);
+  backdrop-filter: blur(6px);
+}
+
+.viewport-controls button {
+  min-width: 32px;
+  height: 32px;
+  padding: 0 8px;
+  border: none;
+  border-radius: var(--radius-pill);
+  background: transparent;
+  color: var(--ink-strong);
+  font-weight: 700;
+  font-size: 0.85rem;
+  cursor: pointer;
+}
+
+.viewport-controls button:hover {
+  background: var(--bg-subtle);
+}
+
+.zoom-indicator {
+  font-size: 0.76rem;
+  font-weight: 600;
+  color: var(--ink-muted);
+  padding: 0 4px;
+  min-width: 42px;
+  text-align: center;
+}
+
+/* Occlusion boxes (Student View) */
+.label-mask {
+  position: absolute;
+  border-radius: 6px;
+  background: #eef4f8;
+  border: 2px solid #0f6277;
+  box-shadow: 0 1px 4px rgba(15, 98, 119, 0.16);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1px 5px;
+  cursor: pointer;
+  transition: background-color 140ms ease, border-color 140ms ease, box-shadow 140ms ease, opacity 140ms ease;
+  overflow: hidden;
+}
+
+.label-mask:hover {
+  background: #dfeef4;
+  border-color: var(--accent-hover);
+}
+
+.label-mask .mask-tag {
+  font-size: clamp(9px, 0.95vw, 12.5px);
+  font-weight: 700;
+  color: var(--accent-hover);
+  text-align: center;
+  line-height: 1.12;
+  white-space: normal;
+  overflow-wrap: break-word;
+  overflow: hidden;
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  max-width: 100%;
+}
+
+/* Active target in MCQ / Recall / Selected in Tap-to-Match */
+.label-mask.is-active {
+  background: #fef3c7;
+  border-color: #d97706;
+  box-shadow: 0 0 0 4px rgba(245, 158, 11, 0.34);
+  z-index: 6;
+}
+
+.label-mask.is-active .mask-tag {
+  color: #92400e;
+}
+
+/* Drop hover highlight */
+.label-mask.is-drop-hover {
+  background: #ccebf4;
+  border-color: var(--accent-hover);
+  box-shadow: 0 0 0 4px rgba(15, 98, 119, 0.3);
+  transform: scale(1.04);
+  z-index: 7;
+}
+
+/* Revealed (Explore mode) */
+.label-mask.is-revealed {
+  background: rgba(255, 255, 255, 0.12);
+  border: 2px dashed rgba(15, 98, 119, 0.55);
+  box-shadow: none;
+}
+
+.label-mask.is-revealed .mask-tag {
+  opacity: 0;
+}
+
+/* Solved (Correctly answered) */
+.label-mask.is-solved {
+  background: rgba(227, 246, 239, 0.94);
+  border-color: var(--success);
+  box-shadow: 0 1px 3px rgba(14, 122, 95, 0.18);
+}
+
+.label-mask.is-solved .mask-tag {
+  color: #0b5a46;
+}
+
+/* Close spelling */
+.label-mask.is-close {
+  background: rgba(254, 243, 199, 0.94);
+  border-color: var(--warn);
+}
+
+/* Incorrect shake */
+.label-mask.is-wrong-flash {
+  background: var(--danger-soft);
+  border-color: var(--danger);
+  animation: maskShake 320ms ease;
+}
+
+@keyframes maskShake {
+  0%, 100% { transform: translateX(0); }
+  25% { transform: translateX(-4px); }
+  75% { transform: translateX(4px); }
+}
+
+/* Unlabeled Pin Mode */
+.label-pin {
+  position: absolute;
+  width: 26px;
+  height: 26px;
+  transform: translate(-50%, -50%);
+  border-radius: 50%;
+  background: var(--accent);
+  color: #ffffff;
+  border: 2px solid #ffffff;
+  box-shadow: 0 2px 6px rgba(19, 28, 38, 0.35);
+  display: grid;
+  place-items: center;
+  font-size: 0.76rem;
+  font-weight: 800;
+  cursor: pointer;
+  z-index: 5;
+}
+
+.label-pin.is-active {
+  background: #d97706;
+  box-shadow: 0 0 0 5px rgba(245, 158, 11, 0.36);
+  z-index: 8;
+}
+
+.label-pin.is-solved {
+  background: var(--success);
+}
+
+/* Floating drag ghost */
+.drag-ghost {
+  position: fixed;
+  z-index: 200;
+  pointer-events: none;
+  padding: 8px 14px;
+  border-radius: var(--radius-pill);
+  background: var(--accent);
+  color: #ffffff;
+  font-weight: 600;
+  font-size: 0.9rem;
+  box-shadow: var(--shadow-lg);
+  transform: translate(-50%, -50%);
+  white-space: nowrap;
+}
+
+@media (max-width: 900px) {
+  .figure-viewport,
+  .figure-stage,
+  .figure-img {
+    max-height: 46vh;
+  }
+  .figure-viewport {
+    min-height: 230px;
+  }
+}

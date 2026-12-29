@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Course Self-Tests</title>
+  <link rel="stylesheet" href="src/styles/tokens.css" />
+  <link rel="stylesheet" href="src/styles/components.css" />
+  <link rel="stylesheet" href="src/styles/viewer.css" />
+  <link rel="stylesheet" href="src/styles/student.css" />
+</head>
+<body>
+  <header class="app-header">
+    <div class="app-header-inner">
+      <div class="brand-group">
+        <div class="brand-mark" aria-hidden="true">ST</div>
+        <div class="brand-text">
+          <div id="header-course-title" class="brand-title">Course Self-Tests</div>
+          <div id="header-course-sub" class="brand-subtitle">Interactive figure &amp; concept mastery</div>
+        </div>
+      </div>
+      <div class="header-actions">
+        <button id="open-review-btn" type="button" class="btn btn-soft btn-sm">Multi-Chapter Review</button>
+        <a href="live.html" class="btn btn-sm" title="Join or host a live in-class review">Live Class Review</a>
+        <a href="studio.html" class="btn btn-ghost btn-sm" title="Instructor Quiz Maker">Instructor Studio</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="student-app" class="main-container"></main>
+
+  <dialog id="review-modal" class="modal" aria-labelledby="review-modal-title">
+    <form id="review-builder-form" method="dialog">
+      <div class="modal-header">
+        <h2 id="review-modal-title" style="font-size: 1.15rem;">Build a Multi-Chapter Review</h2>
+        <button id="close-review-modal" type="button" class="btn btn-ghost btn-sm" aria-label="Close">✕</button>
+      </div>
+      <div class="modal-body">
+        <p style="font-size: 0.9rem; color: var(--ink-muted);">
+          Combine chapters into one shuffled review session for unit exams or finals.
+        </p>
+        <div class="field">
+          <label>Select Chapters</label>
+          <div id="review-chapters-list" class="review-chapter-list"></div>
+        </div>
+        <div class="review-options-grid">
+          <div class="field">
+            <label for="review-filter-type">Include Items</label>
+            <select id="review-filter-type" class="select">
+              <option value="all">All Figures &amp; Questions</option>
+              <option value="unmastered">Unmastered / Missed Only</option>
+              <option value="figures">Figures Only</option>
+              <option value="questions">Non-Figure Questions Only</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="review-figure-mode">Figure Starting Mode</label>
+            <select id="review-figure-mode" class="select">
+              <option value="label">Drag / Tap Labels (Recognition)</option>
+              <option value="mcq">Multiple Choice (Recognition)</option>
+              <option value="recall">Recall / Type-in</option>
+              <option value="explore">Explore / Study</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="review-limit">Session Length</label>
+            <select id="review-limit" class="select">
+              <option value="0">All Matching Items</option>
+              <option value="5">5 Items</option>
+              <option value="10">10 Items</option>
+              <option value="20">20 Items</option>
+            </select>
+          </div>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button type="submit" class="btn btn-primary">Start Review Session →</button>
+      </div>
+    </form>
+  </dialog>
+
+  <script type="module" src="src/student/app.js"></script>
+</body>
+</html>

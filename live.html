@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Live Class Review — Course Self-Tests</title>
+  <link rel="stylesheet" href="src/styles/tokens.css" />
+  <link rel="stylesheet" href="src/styles/components.css" />
+  <link rel="stylesheet" href="src/styles/viewer.css" />
+  <link rel="stylesheet" href="src/styles/live.css" />
+</head>
+<body>
+  <header class="app-header">
+    <div class="app-header-inner" style="max-width: 1280px;">
+      <div class="brand-group">
+        <div class="brand-mark" aria-hidden="true">LR</div>
+        <div class="brand-text">
+          <div id="live-header-title" class="brand-title">Live Class Review</div>
+          <div id="live-header-sub" class="brand-subtitle">Anonymous real-time classroom polling</div>
+        </div>
+      </div>
+      <div class="header-actions">
+        <a href="index.html" class="btn btn-ghost btn-sm">Self-Test Home</a>
+        <a href="studio.html" class="btn btn-ghost btn-sm">Instructor Studio</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="live-app" class="live-container"></main>
+  <div id="toast-stack" class="toast-stack" aria-live="polite"></div>
+
+  <script type="module" src="src/live/app.js"></script>
+</body>
+</html>

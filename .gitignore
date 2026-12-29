@@ -1,0 +1,10 @@
+# OS and editor artifacts
+.DS_Store
+Thumbs.db
+desktop.ini
+*.swp
+
+# Local secrets (just in case someone creates a local env file)
+.env
+.env.local
+*.key
