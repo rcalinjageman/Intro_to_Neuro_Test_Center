@@ -498,8 +498,9 @@ async function startPresenterSession({ title, deck }, useDemo) {
 
     const qrToggleBtn = document.createElement('button');
     qrToggleBtn.type = 'button';
-    qrToggleBtn.className = 'btn btn-ghost btn-sm';
+    qrToggleBtn.className = pState.showQr ? 'btn btn-sm' : 'btn btn-soft btn-sm';
     qrToggleBtn.textContent = pState.showQr ? 'Hide QR' : 'Show QR';
+    qrToggleBtn.title = 'Toggle QR code sidebar (shortcut: Q)';
     qrToggleBtn.addEventListener('click', () => {
       pState.showQr = !pState.showQr;
       renderPresenter();
@@ -517,10 +518,7 @@ async function startPresenterSession({ title, deck }, useDemo) {
 
     // Main Projector Grid
     const grid = document.createElement('div');
-    grid.className = 'presenter-grid';
-    if (!pState.showQr && !pState.revealed) {
-      grid.style.gridTemplateColumns = '1fr';
-    }
+    grid.className = `presenter-grid${pState.showQr ? '' : ' is-fullwidth'}`;
 
     // Left: Active Question / Figure Stage
     const stageCard = document.createElement('div');
@@ -549,13 +547,12 @@ async function startPresenterSession({ title, deck }, useDemo) {
     // Before reveal: show MCQ options cleanly on projector
     if (!pState.revealed && prompt.options?.length) {
       const optGrid = document.createElement('div');
-      optGrid.className = 'mcq-options';
+      optGrid.className = 'live-mcq-options';
       for (const opt of prompt.options) {
         const row = document.createElement('div');
-        row.className = 'mcq-option';
-        row.style.cursor = 'default';
+        row.className = 'live-mcq-row';
         const key = document.createElement('span');
-        key.className = 'mcq-key';
+        key.className = 'live-mcq-key';
         key.textContent = opt.id;
         const txt = document.createElement('span');
         txt.textContent = opt.text;
@@ -579,8 +576,29 @@ async function startPresenterSession({ title, deck }, useDemo) {
       const qrCard = document.createElement('div');
       qrCard.className = 'qr-card';
 
+      const qrHead = document.createElement('div');
+      qrHead.style.width = '100%';
+      qrHead.style.display = 'flex';
+      qrHead.style.alignItems = 'center';
+      qrHead.style.justifyContent = 'space-between';
+      qrHead.style.gap = '8px';
+
       const qrTitle = document.createElement('strong');
       qrTitle.textContent = 'Scan to Vote (Anonymous)';
+
+      const hideQrInline = document.createElement('button');
+      hideQrInline.type = 'button';
+      hideQrInline.className = 'btn btn-ghost btn-sm';
+      hideQrInline.style.minHeight = '28px';
+      hideQrInline.style.padding = '2px 8px';
+      hideQrInline.textContent = 'Hide';
+      hideQrInline.title = 'Hide QR code to maximize figure space (Room code stays in top bar)';
+      hideQrInline.addEventListener('click', () => {
+        pState.showQr = false;
+        renderPresenter();
+      });
+
+      qrHead.append(qrTitle, hideQrInline);
 
       const qrFrame = document.createElement('div');
       qrFrame.className = 'qr-frame';
@@ -593,7 +611,7 @@ async function startPresenterSession({ title, deck }, useDemo) {
       urlText.className = 'qr-url-text';
       urlText.textContent = joinUrl;
 
-      qrCard.append(qrTitle, qrFrame, codeText, urlText);
+      qrCard.append(qrHead, qrFrame, codeText, urlText);
 
       if (useDemo) {
         const simBtn = document.createElement('a');
@@ -608,7 +626,7 @@ async function startPresenterSession({ title, deck }, useDemo) {
       const keyHint = document.createElement('p');
       keyHint.style.fontSize = '0.78rem';
       keyHint.style.color = 'var(--ink-muted)';
-      keyHint.textContent = 'Shortcuts: R = Reveal • ← / → = Change Slide';
+      keyHint.textContent = 'Shortcuts: R = Reveal • Q = Toggle QR • ← / → = Change Slide';
       qrCard.appendChild(keyHint);
 
       side.appendChild(qrCard);
@@ -622,6 +640,9 @@ async function startPresenterSession({ title, deck }, useDemo) {
     if (e.target.closest('input, textarea, select')) return;
     if ((e.key === 'r' || e.key === 'R') && !pState.revealed) {
       revealCurrentSlide();
+    } else if (e.key === 'q' || e.key === 'Q') {
+      pState.showQr = !pState.showQr;
+      renderPresenter();
     } else if (e.key === 'ArrowRight' && pState.stepIndex + 1 < deck.length) {
       pState.stepIndex += 1;
       publishCurrentSlide(false);
@@ -864,7 +885,7 @@ async function startStudentJoin(roomCode, useDemo) {
     // Input controls by question kind
     if (prompt.kind === 'mcq' || prompt.kind === 'figure-mcq') {
       const optList = document.createElement('div');
-      optList.className = 'mcq-options';
+      optList.className = 'live-mcq-options';
 
       for (const opt of prompt.options || []) {
         const btn = document.createElement('button');
@@ -876,11 +897,11 @@ async function startStudentJoin(roomCode, useDemo) {
           if (opt.id === s.revealedResult.correctOptionId) btn.classList.add('is-correct');
           else if (jState.myOptionId === opt.id) btn.classList.add('is-wrong');
         } else if (jState.myOptionId === opt.id) {
-          btn.classList.add('is-picked');
+          btn.className = 'join-option-btn is-picked';
         }
 
         const key = document.createElement('span');
-        key.className = 'mcq-key';
+        key.className = 'live-mcq-key';
         key.textContent = opt.id;
 
         const txt = document.createElement('span');

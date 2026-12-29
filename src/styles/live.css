@@ -103,6 +103,73 @@
   align-items: start;
 }
 
+.presenter-grid.is-fullwidth {
+  grid-template-columns: 1fr;
+}
+
+.presenter-grid.is-fullwidth .tappable-figure-stage img {
+  max-height: 68vh;
+}
+
+/* Projector & Live MCQ options (independent of student.css) */
+.live-mcq-options {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.live-mcq-row {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 13px 16px;
+  border-radius: var(--radius-md);
+  border: 1.5px solid var(--border);
+  background: var(--bg-page);
+  color: var(--ink-strong);
+  font-size: clamp(1rem, 1.4vw, 1.2rem);
+  font-weight: 600;
+  line-height: 1.35;
+}
+
+.live-mcq-key {
+  width: 32px;
+  height: 32px;
+  border-radius: 8px;
+  background: var(--accent-soft);
+  border: 1.5px solid var(--accent-border);
+  color: var(--accent-hover);
+  display: inline-grid;
+  place-items: center;
+  font-size: 0.92rem;
+  font-weight: 800;
+  flex-shrink: 0;
+}
+
+.join-option-btn .live-mcq-key {
+  width: 30px;
+  height: 30px;
+  font-size: 0.88rem;
+}
+
+.join-option-btn.is-picked .live-mcq-key {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #ffffff;
+}
+
+.join-option-btn.is-correct .live-mcq-key {
+  background: var(--success);
+  border-color: var(--success);
+  color: #ffffff;
+}
+
+.join-option-btn.is-wrong .live-mcq-key {
+  background: var(--danger);
+  border-color: var(--danger);
+  color: #ffffff;
+}
+
 .presenter-stage-card {
   background: var(--bg-surface);
   border: 1px solid var(--border);
