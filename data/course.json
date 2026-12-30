@@ -20,6 +20,14 @@
       "license": "CC BY 4.0",
       "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
       "sourceUrl": "https://openstax.org/details/books/introduction-behavioral-neuroscience"
+    },
+    {
+      "id": "neuropsis-nifti",
+      "name": "Neuropsis — NIfTI / MRI Viewer (Cohan)",
+      "citation": "Cohan, R. Neuropsis Interactive NIfTI Viewer.",
+      "license": "CC BY 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "sourceUrl": "https://www.neuropsis.org/nifti_viewer.html"
     }
   ],
   "chapters": [
