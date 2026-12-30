@@ -7,13 +7,13 @@
   "shuffleQuestions": true,
   "items": [
     {
-      "id": "fig-elg7qx",
+      "id": "fig-q8r67r",
       "type": "figure",
-      "title": "Reflex Arc Components",
+      "title": "Midsagittal Anatomy of the Human Brain",
       "prompt": "Identify the labeled structures on this figure.",
-      "image": "assets/images/figure-1-20-afferent-efferent-and-interneurons-mo99.webp",
-      "naturalWidth": 1597,
-      "naturalHeight": 1094,
+      "image": "assets/images/mri-midsagittal-p7c5.webp",
+      "naturalWidth": 1800,
+      "naturalHeight": 1633,
       "maskStyle": "solid",
       "interactionStyle": "occlusion",
       "attribution": {
@@ -27,53 +27,182 @@
       },
       "labels": [
         {
-          "id": "lbl2-x2lyjr",
-          "text": "sensory neuron",
+          "id": "lbl1-zgja88",
+          "text": "FRONTAL LOBE",
           "aliases": [
-            "afferent neuron",
-            "sensory neuron"
+            "frontal cortex"
           ],
           "hint": "",
           "note": "",
           "box": {
-            "x": 0.65,
-            "y": 0.149,
+            "x": 0.128,
+            "y": 0.332,
+            "w": 0.148,
+            "h": 0.032
+          },
+          "pin": null
+        },
+        {
+          "id": "lbl2-2ua37f",
+          "text": "PARIETAL LOBE",
+          "aliases": [
+            "parietal cortex"
+          ],
+          "hint": "",
+          "note": "",
+          "box": {
+            "x": 0.594,
+            "y": 0.25,
+            "w": 0.151,
+            "h": 0.032
+          },
+          "pin": null
+        },
+        {
+          "id": "lbl3-gyu64r",
+          "text": "OCCIPITAL LOBE",
+          "aliases": [
+            "visual cortex"
+          ],
+          "hint": "",
+          "note": "",
+          "box": {
+            "x": 0.8,
+            "y": 0.451,
+            "w": 0.161,
+            "h": 0.032
+          },
+          "pin": null
+        },
+        {
+          "id": "lbl4-wbvz7w",
+          "text": "Thalamus",
+          "aliases": [],
+          "hint": "",
+          "note": "",
+          "box": {
+            "x": 0.314,
+            "y": 0.462,
+            "w": 0.097,
+            "h": 0.032
+          },
+          "pin": null
+        },
+        {
+          "id": "lbl5-836jrz",
+          "text": "Tectum",
+          "aliases": [],
+          "hint": "",
+          "note": "",
+          "box": {
+            "x": 0.64,
+            "y": 0.495,
+            "w": 0.075,
+            "h": 0.031
+          },
+          "pin": null
+        },
+        {
+          "id": "lbl6-zag1ll",
+          "text": "Hypothalamus",
+          "aliases": [],
+          "hint": "",
+          "note": "",
+          "box": {
+            "x": 0.208,
+            "y": 0.589,
+            "w": 0.134,
+            "h": 0.035
+          },
+          "pin": null
+        },
+        {
+          "id": "lbl8-943zb0",
+          "text": "Tegmentum",
+          "aliases": [],
+          "hint": "",
+          "note": "",
+          "box": {
+            "x": 0.344,
+            "y": 0.702,
+            "w": 0.112,
+            "h": 0.035
+          },
+          "pin": null
+        },
+        {
+          "id": "lbl9-1mh6xq",
+          "text": "Pons",
+          "aliases": [],
+          "hint": "",
+          "note": "",
+          "box": {
+            "x": 0.405,
+            "y": 0.78,
+            "w": 0.056,
+            "h": 0.031
+          },
+          "pin": null
+        },
+        {
+          "id": "lbl10-9glmow",
+          "text": "Medulla",
+          "aliases": [
+            "medulla oblongata"
+          ],
+          "hint": "",
+          "note": "",
+          "box": {
+            "x": 0.445,
+            "y": 0.856,
+            "w": 0.079,
+            "h": 0.032
+          },
+          "pin": null
+        },
+        {
+          "id": "lbl11-g3h8ig",
+          "text": "Spine (Spinal Cord)",
+          "aliases": [
+            "spinal cord"
+          ],
+          "hint": "",
+          "note": "",
+          "box": {
+            "x": 0.397,
+            "y": 0.926,
+            "w": 0.175,
+            "h": 0.036
+          },
+          "pin": null
+        },
+        {
+          "id": "lbl12-bu5i53",
+          "text": "4th Ventricle",
+          "aliases": [
+            "fourth ventricle"
+          ],
+          "hint": "",
+          "note": "",
+          "box": {
+            "x": 0.785,
+            "y": 0.906,
             "w": 0.119,
-            "h": 0.129
+            "h": 0.032
           },
           "pin": null
         },
         {
-          "id": "lbl4-pu7crp",
-          "text": "interneuron",
-          "aliases": [
-            "relay neuron",
-            "association neuron"
-          ],
+          "id": "lbl13-6goyq0",
+          "text": "Cerebellum",
+          "aliases": [],
           "hint": "",
           "note": "",
           "box": {
-            "x": 0.281,
-            "y": 0.7,
-            "w": 0.142,
-            "h": 0.044
-          },
-          "pin": null
-        },
-        {
-          "id": "lbl5-n830g1",
-          "text": "motor neuron",
-          "aliases": [
-            "efferent neuron",
-            "motor neuron"
-          ],
-          "hint": "",
-          "note": "",
-          "box": {
-            "x": 0.5703,
-            "y": 0.6789,
-            "w": 0.102,
-            "h": 0.129
+            "x": 0.858,
+            "y": 0.835,
+            "w": 0.111,
+            "h": 0.031
           },
           "pin": null
         }
@@ -81,13 +210,13 @@
       "covers": []
     },
     {
-      "id": "fig-a058u9",
+      "id": "fig-3a3p31",
       "type": "figure",
-      "title": "Anatomical Directions and the Neuraxis",
+      "title": "Human Brain: Gross Anatomy (Coronal View)",
       "prompt": "Identify the labeled structures on this figure.",
-      "image": "assets/images/figure-1-22-anatomical-orientation-n36d.webp",
+      "image": "assets/images/mri-coronal-oqtw.webp",
       "naturalWidth": 1800,
-      "naturalHeight": 796,
+      "naturalHeight": 1563,
       "maskStyle": "solid",
       "interactionStyle": "occlusion",
       "attribution": {
@@ -101,270 +230,125 @@
       },
       "labels": [
         {
-          "id": "lbl1-y7r3l3",
-          "text": "Rostral",
+          "id": "lbl1-g3vsf3",
+          "text": "Longitudinal Fissure",
           "aliases": [
-            "Superior"
+            "interhemispheric fissure",
+            "cerebral fissure"
           ],
           "hint": "",
           "note": "",
           "box": {
-            "x": 0.093,
-            "y": 0.061,
-            "w": 0.084,
-            "h": 0.087
-          },
-          "pin": null
-        },
-        {
-          "id": "lbl2-n6pujc",
-          "text": "Lateral",
-          "aliases": [],
-          "hint": "",
-          "note": "",
-          "box": {
-            "x": 0.013,
-            "y": 0.36,
-            "w": 0.072,
-            "h": 0.047
-          },
-          "pin": null
-        },
-        {
-          "id": "lbl3-8oee6l",
-          "text": "Medial",
-          "aliases": [],
-          "hint": "",
-          "note": "",
-          "box": {
-            "x": 0.096,
-            "y": 0.361,
-            "w": 0.071,
-            "h": 0.047
-          },
-          "pin": null
-        },
-        {
-          "id": "lbl4-mm8pth",
-          "text": "Lateral",
-          "aliases": [],
-          "hint": "",
-          "note": "",
-          "box": {
-            "x": 0.185,
-            "y": 0.36,
-            "w": 0.073,
-            "h": 0.047
-          },
-          "pin": null
-        },
-        {
-          "id": "lbl5-fuvxyz",
-          "text": "Caudal",
-          "aliases": [
-            "Inferior"
-          ],
-          "hint": "",
-          "note": "",
-          "box": {
-            "x": 0.098,
-            "y": 0.866,
-            "w": 0.074,
-            "h": 0.091
-          },
-          "pin": null
-        },
-        {
-          "id": "lbl6-upz3vc",
-          "text": "Superior",
-          "aliases": [
-            "Rostral"
-          ],
-          "hint": "",
-          "note": "",
-          "box": {
-            "x": 0.319,
-            "y": 0.079,
-            "w": 0.083,
-            "h": 0.053
-          },
-          "pin": null
-        },
-        {
-          "id": "lbl7-7c4j89",
-          "text": "Rostral",
-          "aliases": [],
-          "hint": "",
-          "note": "",
-          "box": {
-            "x": 0.265,
-            "y": 0.183,
-            "w": 0.072,
-            "h": 0.049
-          },
-          "pin": null
-        },
-        {
-          "id": "lbl9-q4moi9",
-          "text": "Ventral",
-          "aliases": [
-            "Anterior"
-          ],
-          "hint": "",
-          "note": "",
-          "box": {
-            "x": 0.261,
-            "y": 0.422,
-            "w": 0.081,
-            "h": 0.09
-          },
-          "pin": null
-        },
-        {
-          "id": "lbl10-hqzh76",
-          "text": "Dorsal",
-          "aliases": [
-            "Posterior"
-          ],
-          "hint": "",
-          "note": "",
-          "box": {
-            "x": 0.378,
-            "y": 0.418,
-            "w": 0.09,
-            "h": 0.089
-          },
-          "pin": null
-        },
-        {
-          "id": "lbl11-ylyuks",
-          "text": "Caudal",
-          "aliases": [
-            "Inferior"
-          ],
-          "hint": "",
-          "note": "",
-          "box": {
-            "x": 0.323,
-            "y": 0.866,
-            "w": 0.075,
-            "h": 0.09
-          },
-          "pin": null
-        },
-        {
-          "id": "lbl12-mrmmev",
-          "text": "Superior",
-          "aliases": [],
-          "hint": "",
-          "note": "",
-          "box": {
-            "x": 0.685,
-            "y": 0.036,
-            "w": 0.085,
+            "x": 0.541,
+            "y": 0.205,
+            "w": 0.112,
             "h": 0.055
           },
           "pin": null
         },
         {
-          "id": "lbl14-xf0wvr",
-          "text": "Rostral",
+          "id": "lbl2-lt0rkp",
+          "text": "Parietal Lobe",
+          "aliases": [],
+          "hint": "",
+          "note": "",
+          "box": {
+            "x": 0.839,
+            "y": 0.211,
+            "w": 0.122,
+            "h": 0.037
+          },
+          "pin": null
+        },
+        {
+          "id": "lbl3-7ymc8f",
+          "text": "Lateral Ventricles",
           "aliases": [
-            "Anterior"
+            "lateral ventricle"
           ],
           "hint": "",
           "note": "",
           "box": {
-            "x": 0.496,
-            "y": 0.192,
-            "w": 0.0836,
-            "h": 0.0969
+            "x": 0.601,
+            "y": 0.345,
+            "w": 0.152,
+            "h": 0.036
           },
           "pin": null
         },
         {
-          "id": "lbl15-0ru8w9",
-          "text": "Dorsal",
+          "id": "lbl4-6idwm5",
+          "text": "Thalamus",
           "aliases": [],
           "hint": "",
           "note": "",
           "box": {
-            "x": 0.62,
-            "y": 0.22,
-            "w": 0.069,
-            "h": 0.073
+            "x": 0.247,
+            "y": 0.42,
+            "w": 0.094,
+            "h": 0.034
           },
           "pin": null
         },
         {
-          "id": "lbl16-6zhh6y",
-          "text": "Ventral",
-          "aliases": [],
-          "hint": "",
-          "note": "",
-          "box": {
-            "x": 0.6077,
-            "y": 0.268,
-            "w": 0.074,
-            "h": 0.074
-          },
-          "pin": null
-        },
-        {
-          "id": "lbl17-6legjh",
-          "text": "Ventral",
-          "aliases": [],
-          "hint": "",
-          "note": "",
-          "box": {
-            "x": 0.689,
-            "y": 0.399,
-            "w": 0.059,
-            "h": 0.152
-          },
-          "pin": null
-        },
-        {
-          "id": "lbl18-f8gx34",
-          "text": "Dorsal",
-          "aliases": [],
-          "hint": "",
-          "note": "",
-          "box": {
-            "x": 0.7223,
-            "y": 0.38,
-            "w": 0.056,
-            "h": 0.142
-          },
-          "pin": null
-        },
-        {
-          "id": "lbl19-wdoqed",
-          "text": "Caudal",
+          "id": "lbl5-7yuzy8",
+          "text": "Basal Ganglia",
           "aliases": [
-            "Posterior"
+            "basal nuclei"
           ],
           "hint": "",
           "note": "",
           "box": {
-            "x": 0.879,
-            "y": 0.382,
-            "w": 0.09,
-            "h": 0.09
+            "x": 0.1,
+            "y": 0.484,
+            "w": 0.124,
+            "h": 0.036
           },
           "pin": null
         },
         {
-          "id": "lbl20-avpm4x",
-          "text": "Caudal Inferior",
+          "id": "lbl6-2msboc",
+          "text": "Temporal Lobe",
           "aliases": [],
           "hint": "",
           "note": "",
           "box": {
-            "x": 0.762,
-            "y": 0.748,
-            "w": 0.075,
-            "h": 0.09
+            "x": 0.113,
+            "y": 0.759,
+            "w": 0.134,
+            "h": 0.036
+          },
+          "pin": null
+        },
+        {
+          "id": "lbl7-jgn7p0",
+          "text": "3rd Ventricle",
+          "aliases": [
+            "third ventricle"
+          ],
+          "hint": "",
+          "note": "",
+          "box": {
+            "x": 0.441,
+            "y": 0.776,
+            "w": 0.118,
+            "h": 0.034
+          },
+          "pin": null
+        },
+        {
+          "id": "lbl8-sxa82b",
+          "text": "Hippocampus",
+          "aliases": [
+            "hippocampal formation"
+          ],
+          "hint": "",
+          "note": "",
+          "box": {
+            "x": 0.437,
+            "y": 0.852,
+            "w": 0.126,
+            "h": 0.036
           },
           "pin": null
         }
@@ -372,12 +356,12 @@
       "covers": []
     },
     {
-      "id": "fig-vgll1q",
+      "id": "fig-z4aolt",
       "type": "figure",
-      "title": "Anatomical Planes of Orientation in the Human Body and Brain",
+      "title": "Human Brain: Gross Anatomy (Axial View)",
       "prompt": "Identify the labeled structures on this figure.",
-      "image": "assets/images/figure-1-23-planes-of-orientation-nal5.webp",
-      "naturalWidth": 1761,
+      "image": "assets/images/mri-horizontal-p1a6.webp",
+      "naturalWidth": 1470,
       "naturalHeight": 1800,
       "maskStyle": "solid",
       "interactionStyle": "occlusion",
@@ -392,150 +376,131 @@
       },
       "labels": [
         {
-          "id": "lbl1-9pn12i",
-          "text": "Coronal",
+          "id": "lbl1-8ltlxb",
+          "text": "Longitudinal Fissure",
           "aliases": [
-            "frontal plane"
+            "cerebral fissure",
+            "interhemispheric fissure",
+            "median longitudinal fissure"
           ],
           "hint": "",
           "note": "",
           "box": {
-            "x": 0.326,
-            "y": 0.102,
-            "w": 0.084,
-            "h": 0.027
+            "x": 0.582,
+            "y": 0.11,
+            "w": 0.212,
+            "h": 0.041
           },
           "pin": null
         },
         {
-          "id": "lbl2-x60yoo",
-          "text": "Horizontal/axial",
+          "id": "lbl2-0195yt",
+          "text": "FRONTAL LOBE",
           "aliases": [
-            "transverse plane",
-            "axial plane"
+            "frontal cortex"
           ],
           "hint": "",
           "note": "",
           "box": {
-            "x": 0.314,
-            "y": 0.174,
-            "w": 0.115,
-            "h": 0.048
+            "x": 0.214,
+            "y": 0.167,
+            "w": 0.175,
+            "h": 0.043
           },
           "pin": null
         },
         {
-          "id": "lbl3-uypwt3",
-          "text": "Sagittal",
+          "id": "lbl3-iid2m3",
+          "text": "Lateral Ventricles",
           "aliases": [
-            "lateral plane",
-            "longitudinal plane"
+            "lateral ventricle"
           ],
           "hint": "",
           "note": "",
           "box": {
-            "x": 0.327,
-            "y": 0.274,
-            "w": 0.083,
-            "h": 0.031
+            "x": 0.68,
+            "y": 0.215,
+            "w": 0.187,
+            "h": 0.043
           },
           "pin": null
         },
         {
-          "id": "lbl4-nt2m5f",
-          "text": "Coronal",
+          "id": "lbl4-tc2b04",
+          "text": "Basal Ganglia (as a whole)",
           "aliases": [
-            "frontal plane"
+            "basal nuclei",
+            "basal ganglia"
           ],
           "hint": "",
           "note": "",
           "box": {
-            "x": 0.736,
-            "y": 0.069,
-            "w": 0.084,
-            "h": 0.027
+            "x": 0.108,
+            "y": 0.382,
+            "w": 0.157,
+            "h": 0.063
           },
           "pin": null
         },
         {
-          "id": "lbl5-secmxi",
-          "text": "Sagittal",
+          "id": "lbl5-xvsxb7",
+          "text": "3rd Ventricle",
           "aliases": [
-            "lateral plane"
+            "third ventricle"
           ],
           "hint": "",
           "note": "",
           "box": {
-            "x": 0.864,
-            "y": 0.151,
-            "w": 0.083,
-            "h": 0.032
+            "x": 0.605,
+            "y": 0.4,
+            "w": 0.146,
+            "h": 0.042
           },
           "pin": null
         },
         {
-          "id": "lbl6-v37r90",
-          "text": "Horizontal/axial",
-          "aliases": [
-            "transverse plane",
-            "axial plane"
-          ],
+          "id": "lbl6-r1qnud",
+          "text": "Thalamus",
+          "aliases": [],
           "hint": "",
           "note": "",
           "box": {
-            "x": 0.737,
-            "y": 0.368,
-            "w": 0.115,
-            "h": 0.048
+            "x": 0.719,
+            "y": 0.553,
+            "w": 0.119,
+            "h": 0.042
           },
           "pin": null
         },
         {
-          "id": "lbl7-cr5hb2",
-          "text": "Sagittal",
+          "id": "lbl7-cym82a",
+          "text": "TEMPORAL LOBE",
           "aliases": [
-            "lateral view"
+            "temporal cortex"
           ],
           "hint": "",
           "note": "",
           "box": {
-            "x": 0.204,
-            "y": 0.623,
-            "w": 0.084,
-            "h": 0.032
+            "x": 0.069,
+            "y": 0.603,
+            "w": 0.192,
+            "h": 0.043
           },
           "pin": null
         },
         {
-          "id": "lbl8-xc7kk2",
-          "text": "Horizontal/axial",
+          "id": "lbl8-3z957v",
+          "text": "OCCIPITAL LOBE",
           "aliases": [
-            "axial view",
-            "transverse view"
+            "occipital cortex"
           ],
           "hint": "",
           "note": "",
           "box": {
-            "x": 0.421,
-            "y": 0.623,
-            "w": 0.16,
-            "h": 0.032
-          },
-          "pin": null
-        },
-        {
-          "id": "lbl9-tsuv8w",
-          "text": "Coronal",
-          "aliases": [
-            "frontal view"
-          ],
-          "hint": "",
-          "note": "",
-          "box": {
-            "x": 0.727,
-            "y": 0.624,
-            "w": 0.083,
-            "h": 0.027
+            "x": 0.579,
+            "y": 0.854,
+            "w": 0.188,
+            "h": 0.043
           },
           "pin": null
         }
@@ -543,13 +508,13 @@
       "covers": []
     },
     {
-      "id": "fig-n8cv37",
+      "id": "fig-yjwdum",
       "type": "figure",
-      "title": "Spinal Cord Segments, Nerves, and Dermatomes",
+      "title": "Human Brain: Gross Anatomy (Sagittal MRI)",
       "prompt": "Identify the labeled structures on this figure.",
-      "image": "assets/images/figure-1-25-spinal-nerve-organization-nubv.webp",
-      "naturalWidth": 1100,
-      "naturalHeight": 846,
+      "image": "assets/images/mri-midsagittal2-ph63.webp",
+      "naturalWidth": 1596,
+      "naturalHeight": 1737,
       "maskStyle": "solid",
       "interactionStyle": "occlusion",
       "attribution": {
@@ -563,7 +528,119 @@
       },
       "labels": [
         {
-          "id": "lbl3-njwae1",
+          "id": "lbl1-qfbwij",
+          "text": "Parietal Lobe",
+          "aliases": [],
+          "hint": "",
+          "note": "",
+          "box": {
+            "x": 0.304,
+            "y": 0.174,
+            "w": 0.148,
+            "h": 0.044
+          },
+          "pin": null
+        },
+        {
+          "id": "lbl2-txw3rn",
+          "text": "Frontal Lobe",
+          "aliases": [],
+          "hint": "",
+          "note": "",
+          "box": {
+            "x": 0.802,
+            "y": 0.174,
+            "w": 0.144,
+            "h": 0.044
+          },
+          "pin": null
+        },
+        {
+          "id": "lbl3-zsmipi",
+          "text": "Thalamus",
+          "aliases": [],
+          "hint": "",
+          "note": "",
+          "box": {
+            "x": 0.553,
+            "y": 0.284,
+            "w": 0.119,
+            "h": 0.044
+          },
+          "pin": null
+        },
+        {
+          "id": "lbl4-brv1wv",
+          "text": "Tectum",
+          "aliases": [],
+          "hint": "",
+          "note": "",
+          "box": {
+            "x": 0.268,
+            "y": 0.349,
+            "w": 0.099,
+            "h": 0.043
+          },
+          "pin": null
+        },
+        {
+          "id": "lbl5-rsf1x2",
+          "text": "Occipital Lobe",
+          "aliases": [],
+          "hint": "",
+          "note": "",
+          "box": {
+            "x": 0.101,
+            "y": 0.341,
+            "w": 0.157,
+            "h": 0.044
+          },
+          "pin": null
+        },
+        {
+          "id": "lbl6-a2769l",
+          "text": "Hypothalamus",
+          "aliases": [],
+          "hint": "",
+          "note": "",
+          "box": {
+            "x": 0.62,
+            "y": 0.399,
+            "w": 0.159,
+            "h": 0.044
+          },
+          "pin": null
+        },
+        {
+          "id": "lbl8-6luek8",
+          "text": "Tegmentum",
+          "aliases": [],
+          "hint": "",
+          "note": "",
+          "box": {
+            "x": 0.536,
+            "y": 0.519,
+            "w": 0.138,
+            "h": 0.044
+          },
+          "pin": null
+        },
+        {
+          "id": "lbl9-ngpiw0",
+          "text": "Pons",
+          "aliases": [],
+          "hint": "",
+          "note": "",
+          "box": {
+            "x": 0.52,
+            "y": 0.576,
+            "w": 0.077,
+            "h": 0.043
+          },
+          "pin": null
+        },
+        {
+          "id": "lbl10-xb4bgy",
           "text": "Medulla",
           "aliases": [
             "medulla oblongata"
@@ -571,95 +648,70 @@
           "hint": "",
           "note": "",
           "box": {
-            "x": 0.48,
-            "y": 0.197,
-            "w": 0.078,
-            "h": 0.033
+            "x": 0.491,
+            "y": 0.638,
+            "w": 0.103,
+            "h": 0.044
           },
           "pin": null
         },
         {
-          "id": "lbl4-z0263o",
-          "text": "Cervical",
+          "id": "lbl11-j6y1gd",
+          "text": "Spine (Spinal Cord)",
           "aliases": [
-            "cervical spine",
-            "cervical segment"
+            "spinal cord"
           ],
           "hint": "",
           "note": "",
           "box": {
-            "x": 0.48,
-            "y": 0.266,
-            "w": 0.078,
-            "h": 0.032
+            "x": 0.513,
+            "y": 0.787,
+            "w": 0.203,
+            "h": 0.045
           },
           "pin": null
         },
         {
-          "id": "lbl5-a2xvxj",
-          "text": "Thoracic",
+          "id": "lbl12-06vfe1",
+          "text": "4th Ventricle",
           "aliases": [
-            "thoracic spine",
-            "thoracic segment"
+            "fourth ventricle"
           ],
           "hint": "",
           "note": "",
           "box": {
-            "x": 0.474,
-            "y": 0.386,
-            "w": 0.084,
-            "h": 0.033
+            "x": 0.145,
+            "y": 0.638,
+            "w": 0.145,
+            "h": 0.044
           },
           "pin": null
         },
         {
-          "id": "lbl6-n7ebi6",
-          "text": "Lumbar",
-          "aliases": [
-            "lumbar spine",
-            "lumbar segment"
-          ],
+          "id": "lbl13-28e6j0",
+          "text": "Cerebellum",
+          "aliases": [],
           "hint": "",
           "note": "",
           "box": {
-            "x": 0.483,
-            "y": 0.497,
-            "w": 0.076,
-            "h": 0.032
+            "x": 0.044,
+            "y": 0.564,
+            "w": 0.135,
+            "h": 0.044
           },
           "pin": null
         },
         {
-          "id": "lbl7-j4ywxf",
-          "text": "Sacral",
-          "aliases": [
-            "sacrum",
-            "sacral segment"
-          ],
-          "hint": "",
+          "id": "lbl-xcvbsj",
+          "text": "Corpus callosum",
+          "aliases": [],
+          "hint": "Connects the hemispheres",
           "note": "",
           "box": {
-            "x": 0.495,
-            "y": 0.562,
-            "w": 0.063,
-            "h": 0.031
-          },
-          "pin": null
-        },
-        {
-          "id": "lbl8-1ovj2d",
-          "text": "Coccyx",
-          "aliases": [
-            "coccygeal segment",
-            "tailbone"
-          ],
-          "hint": "",
-          "note": "",
-          "box": {
-            "x": 0.486,
-            "y": 0.607,
-            "w": 0.072,
-            "h": 0.036
+            "x": 0.6598,
+            "y": 0.3377,
+            "w": 0.0304,
+            "h": 0.0153
           },
           "pin": null
         }
@@ -667,13 +719,13 @@
       "covers": []
     },
     {
-      "id": "fig-mgum8k",
+      "id": "fig-7qnjgz",
       "type": "figure",
-      "title": "Spinal Cord Cross-Section Anatomy",
+      "title": "Human Brain Gross Anatomy (Lateral View)",
       "prompt": "Identify the labeled structures on this figure.",
-      "image": "assets/images/figure-1-26-spinal-cord-organization-o7ea.webp",
-      "naturalWidth": 1063,
-      "naturalHeight": 444,
+      "image": "assets/images/postmortem-lateral-pp34.webp",
+      "naturalWidth": 1800,
+      "naturalHeight": 1350,
       "maskStyle": "solid",
       "interactionStyle": "occlusion",
       "attribution": {
@@ -687,66 +739,512 @@
       },
       "labels": [
         {
-          "id": "lbl1-hq7pfv",
-          "text": "Dorsal",
+          "id": "lbl1-lkgdzu",
+          "text": "FRONTAL LOBE",
+          "aliases": [],
+          "hint": "",
+          "note": "",
+          "box": {
+            "x": 0.05,
+            "y": 0.257,
+            "w": 0.181,
+            "h": 0.058
+          },
+          "pin": null
+        },
+        {
+          "id": "lbl2-aryqqz",
+          "text": "Pre-central Gyrus (Motor Cortex)",
           "aliases": [
-            "Posterior"
+            "precentral gyrus",
+            "primary motor cortex",
+            "M1"
           ],
           "hint": "",
           "note": "",
           "box": {
-            "x": 0.286,
-            "y": 0.186,
+            "x": 0.331,
+            "y": 0.263,
+            "w": 0.156,
+            "h": 0.064
+          },
+          "pin": null
+        },
+        {
+          "id": "lbl3-v6yqir",
+          "text": "Central Sulcus",
+          "aliases": [
+            "sulcus of Rolando",
+            "central fissure"
+          ],
+          "hint": "",
+          "note": "",
+          "box": {
+            "x": 0.434,
+            "y": 0.385,
+            "w": 0.125,
+            "h": 0.031
+          },
+          "pin": null
+        },
+        {
+          "id": "lbl4-bdzbjh",
+          "text": "Post-central Gyrus (Somatosensory Cortex)",
+          "aliases": [
+            "postcentral gyrus",
+            "primary somatosensory cortex",
+            "S1"
+          ],
+          "hint": "",
+          "note": "",
+          "box": {
+            "x": 0.699,
+            "y": 0.112,
+            "w": 0.194,
+            "h": 0.064
+          },
+          "pin": null
+        },
+        {
+          "id": "lbl5-7gjgua",
+          "text": "PARIETAL LOBE",
+          "aliases": [],
+          "hint": "",
+          "note": "",
+          "box": {
+            "x": 0.753,
+            "y": 0.209,
+            "w": 0.184,
+            "h": 0.06
+          },
+          "pin": null
+        },
+        {
+          "id": "lbl6-xw3rcv",
+          "text": "OCCIPITAL LOBE",
+          "aliases": [],
+          "hint": "",
+          "note": "",
+          "box": {
+            "x": 0.85,
+            "y": 0.445,
+            "w": 0.137,
+            "h": 0.087
+          },
+          "pin": null
+        },
+        {
+          "id": "lbl7-31jszn",
+          "text": "TEMPORAL LOBE",
+          "aliases": [],
+          "hint": "",
+          "note": "",
+          "box": {
+            "x": 0.479,
+            "y": 0.721,
+            "w": 0.199,
+            "h": 0.06
+          },
+          "pin": null
+        },
+        {
+          "id": "lbl8-oh46if",
+          "text": "Lateral Fissure (Sylvian Fissure)",
+          "aliases": [
+            "lateral sulcus",
+            "Sylvian fissure"
+          ],
+          "hint": "",
+          "note": "",
+          "box": {
+            "x": 0.192,
+            "y": 0.908,
+            "w": 0.137,
+            "h": 0.064
+          },
+          "pin": null
+        },
+        {
+          "id": "lbl9-rcy2gg",
+          "text": "CEREBELLUM",
+          "aliases": [],
+          "hint": "",
+          "note": "",
+          "box": {
+            "x": 0.816,
+            "y": 0.886,
+            "w": 0.167,
+            "h": 0.059
+          },
+          "pin": null
+        }
+      ],
+      "covers": []
+    },
+    {
+      "id": "fig-fxnda9",
+      "type": "figure",
+      "title": "Gross Anatomy of the Human Brain (Midsagittal Specimen)",
+      "prompt": "Identify the labeled structures on this figure.",
+      "image": "assets/images/postmortem-midsagittal-q5ic.webp",
+      "naturalWidth": 1800,
+      "naturalHeight": 1248,
+      "maskStyle": "solid",
+      "interactionStyle": "occlusion",
+      "attribution": {
+        "presetId": "kirby-2024",
+        "figureTitle": "",
+        "citation": "Kirby, E. D., Glenn, M. J., Sandstrom, N. J., & Williams, C. L. (2024). Introduction to Behavioral Neuroscience. OpenStax.",
+        "sourceUrl": "https://openstax.org/details/books/introduction-behavioral-neuroscience",
+        "license": "CC BY 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "modifications": ""
+      },
+      "labels": [
+        {
+          "id": "lbl1-hkfqfx",
+          "text": "Occipital Lobe",
+          "aliases": [],
+          "hint": "",
+          "note": "",
+          "box": {
+            "x": 0.02,
+            "y": 0.197,
+            "w": 0.117,
+            "h": 0.049
+          },
+          "pin": null
+        },
+        {
+          "id": "lbl2-vjseqi",
+          "text": "Parietal Lobe",
+          "aliases": [],
+          "hint": "",
+          "note": "",
+          "box": {
+            "x": 0.359,
+            "y": 0.224,
+            "w": 0.109,
+            "h": 0.049
+          },
+          "pin": null
+        },
+        {
+          "id": "lbl3-frggiz",
+          "text": "Frontal Lobe",
+          "aliases": [],
+          "hint": "",
+          "note": "",
+          "box": {
+            "x": 0.867,
+            "y": 0.177,
+            "w": 0.106,
+            "h": 0.05
+          },
+          "pin": null
+        },
+        {
+          "id": "lbl4-ycwxjp",
+          "text": "Cerebellum",
+          "aliases": [],
+          "hint": "",
+          "note": "",
+          "box": {
+            "x": 0.008,
+            "y": 0.536,
+            "w": 0.1,
+            "h": 0.049
+          },
+          "pin": null
+        },
+        {
+          "id": "lbl5-29mxes",
+          "text": "4th Ventricle",
+          "aliases": [
+            "fourth ventricle"
+          ],
+          "hint": "",
+          "note": "",
+          "box": {
+            "x": 0.039,
+            "y": 0.793,
+            "w": 0.107,
+            "h": 0.049
+          },
+          "pin": null
+        },
+        {
+          "id": "lbl6-shbcv9",
+          "text": "Spine (Spinal Cord)",
+          "aliases": [
+            "spinal cord"
+          ],
+          "hint": "",
+          "note": "",
+          "box": {
+            "x": 0.19,
+            "y": 0.933,
+            "w": 0.148,
+            "h": 0.051
+          },
+          "pin": null
+        },
+        {
+          "id": "lbl7-req7sq",
+          "text": "Medulla",
+          "aliases": [
+            "medulla oblongata"
+          ],
+          "hint": "",
+          "note": "",
+          "box": {
+            "x": 0.328,
+            "y": 0.881,
+            "w": 0.077,
+            "h": 0.05
+          },
+          "pin": null
+        },
+        {
+          "id": "lbl8-b4j7kw",
+          "text": "Pons",
+          "aliases": [],
+          "hint": "",
+          "note": "",
+          "box": {
+            "x": 0.433,
+            "y": 0.838,
+            "w": 0.059,
+            "h": 0.049
+          },
+          "pin": null
+        },
+        {
+          "id": "lbl9-gjk71c",
+          "text": "Tegmentum",
+          "aliases": [],
+          "hint": "",
+          "note": "",
+          "box": {
+            "x": 0.487,
+            "y": 0.738,
+            "w": 0.102,
+            "h": 0.049
+          },
+          "pin": null
+        },
+        {
+          "id": "lbl10-g2gq7k",
+          "text": "Tectum",
+          "aliases": [
+            "tectum mesencephali"
+          ],
+          "hint": "",
+          "note": "",
+          "box": {
+            "x": 0.341,
+            "y": 0.522,
+            "w": 0.073,
+            "h": 0.046
+          },
+          "pin": null
+        },
+        {
+          "id": "lbl11-fknfjh",
+          "text": "Thalamus",
+          "aliases": [],
+          "hint": "",
+          "note": "",
+          "box": {
+            "x": 0.58,
+            "y": 0.467,
             "w": 0.09,
-            "h": 0.064
+            "h": 0.05
           },
           "pin": null
         },
         {
-          "id": "lbl2-a07a2j",
-          "text": "Ventral",
+          "id": "lbl12-qea8r9",
+          "text": "Hypothalamus",
+          "aliases": [],
+          "hint": "",
+          "note": "",
+          "box": {
+            "x": 0.621,
+            "y": 0.533,
+            "w": 0.118,
+            "h": 0.052
+          },
+          "pin": null
+        }
+      ],
+      "covers": []
+    },
+    {
+      "id": "fig-s86st8",
+      "type": "figure",
+      "title": "Human Brain Gross Anatomy (Lateral View)",
+      "prompt": "Identify the labeled structures on this figure.",
+      "image": "assets/images/postmortem-lateral2-pwrr.webp",
+      "naturalWidth": 1800,
+      "naturalHeight": 1252,
+      "maskStyle": "solid",
+      "interactionStyle": "occlusion",
+      "attribution": {
+        "presetId": "kirby-2024",
+        "figureTitle": "",
+        "citation": "Kirby, E. D., Glenn, M. J., Sandstrom, N. J., & Williams, C. L. (2024). Introduction to Behavioral Neuroscience. OpenStax.",
+        "sourceUrl": "https://openstax.org/details/books/introduction-behavioral-neuroscience",
+        "license": "CC BY 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "modifications": ""
+      },
+      "labels": [
+        {
+          "id": "lbl1-qgkybq",
+          "text": "FRONTAL LOBE",
           "aliases": [
-            "Anterior"
+            "frontal cortex"
           ],
           "hint": "",
           "note": "",
           "box": {
-            "x": 0.258,
-            "y": 0.71,
-            "w": 0.098,
-            "h": 0.064
+            "x": 0.043,
+            "y": 0.201,
+            "w": 0.138,
+            "h": 0.051
           },
           "pin": null
         },
         {
-          "id": "lbl3-hd0w3n",
-          "text": "White matter",
+          "id": "lbl2-bij3zd",
+          "text": "Pre-central Gyrus (Motor Cortex)",
           "aliases": [
-            "Substantia alba"
+            "precentral gyrus",
+            "primary motor cortex",
+            "M1"
           ],
           "hint": "",
           "note": "",
           "box": {
-            "x": 0.049,
-            "y": 0.538,
-            "w": 0.091,
-            "h": 0.134
+            "x": 0.242,
+            "y": 0.228,
+            "w": 0.142,
+            "h": 0.075
           },
           "pin": null
         },
         {
-          "id": "lbl4-gy62gb",
-          "text": "Central canal",
+          "id": "lbl3-ersptt",
+          "text": "Central Sulcus",
           "aliases": [
-            "Spinal canal"
+            "fissure of Rolando",
+            "Rolandic fissure"
           ],
           "hint": "",
           "note": "",
           "box": {
-            "x": 0.102,
-            "y": 0.717,
-            "w": 0.096,
-            "h": 0.135
+            "x": 0.279,
+            "y": 0.453,
+            "w": 0.121,
+            "h": 0.052
+          },
+          "pin": null
+        },
+        {
+          "id": "lbl4-cffp7g",
+          "text": "Post-central Gyrus (Somatosensory Cortex)",
+          "aliases": [
+            "postcentral gyrus",
+            "primary somatosensory cortex",
+            "S1"
+          ],
+          "hint": "",
+          "note": "",
+          "box": {
+            "x": 0.563,
+            "y": 0.162,
+            "w": 0.175,
+            "h": 0.074
+          },
+          "pin": null
+        },
+        {
+          "id": "lbl5-bnxo9w",
+          "text": "PARIETAL LOBE",
+          "aliases": [
+            "parietal cortex"
+          ],
+          "hint": "",
+          "note": "",
+          "box": {
+            "x": 0.648,
+            "y": 0.31,
+            "w": 0.141,
+            "h": 0.049
+          },
+          "pin": null
+        },
+        {
+          "id": "lbl6-uzdes3",
+          "text": "OCCIPITAL LOBE",
+          "aliases": [
+            "occipital cortex"
+          ],
+          "hint": "",
+          "note": "",
+          "box": {
+            "x": 0.83,
+            "y": 0.529,
+            "w": 0.147,
+            "h": 0.051
+          },
+          "pin": null
+        },
+        {
+          "id": "lbl7-tfuz44",
+          "text": "TEMPORAL LOBE",
+          "aliases": [
+            "temporal cortex"
+          ],
+          "hint": "",
+          "note": "",
+          "box": {
+            "x": 0.498,
+            "y": 0.709,
+            "w": 0.154,
+            "h": 0.052
+          },
+          "pin": null
+        },
+        {
+          "id": "lbl8-a6bjbi",
+          "text": "Lateral Fissure (Sylvian Fissure)",
+          "aliases": [
+            "lateral sulcus",
+            "Sylvian fissure"
+          ],
+          "hint": "",
+          "note": "",
+          "box": {
+            "x": 0.112,
+            "y": 0.783,
+            "w": 0.129,
+            "h": 0.076
+          },
+          "pin": null
+        },
+        {
+          "id": "lbl9-zp31u3",
+          "text": "CEREBELLUM",
+          "aliases": [],
+          "hint": "",
+          "note": "",
+          "box": {
+            "x": 0.862,
+            "y": 0.926,
+            "w": 0.128,
+            "h": 0.054
           },
           "pin": null
         }
@@ -963,13 +1461,13 @@
       "covers": []
     },
     {
-      "id": "fig-phexz5",
+      "id": "fig-8lkojq",
       "type": "figure",
-      "title": "Anatomy of the Human Cerebrum",
+      "title": "Anatomical Directional Terms and the Neuraxis",
       "prompt": "Identify the labeled structures on this figure.",
-      "image": "assets/images/figure-1-29-basic-cortical-features-oxc4.webp",
-      "naturalWidth": 1800,
-      "naturalHeight": 1108,
+      "image": "assets/images/figure-1-22-anatomical-orientation-p1-m96m.webp",
+      "naturalWidth": 915,
+      "naturalHeight": 793,
       "maskStyle": "solid",
       "interactionStyle": "occlusion",
       "attribution": {
@@ -983,119 +1481,574 @@
       },
       "labels": [
         {
-          "id": "lbl1-4x5diw",
-          "text": "longitudinal fissure",
+          "id": "lbl1-k1pmzw",
+          "text": "Superior Rostral",
           "aliases": [
-            "medial longitudinal fissure",
-            "cerebral fissure"
+            "Superior",
+            "Rostral",
+            "Cranial"
           ],
           "hint": "",
           "note": "",
           "box": {
-            "x": 0.375,
-            "y": 0.129,
-            "w": 0.209,
+            "x": 0.181,
+            "y": 0.005,
+            "w": 0.165,
+            "h": 0.099
+          },
+          "pin": null
+        },
+        {
+          "id": "lbl2-0sob7h",
+          "text": "Lateral",
+          "aliases": [],
+          "hint": "",
+          "note": "",
+          "box": {
+            "x": 0.011,
+            "y": 0.332,
+            "w": 0.135,
             "h": 0.049
           },
           "pin": null
         },
         {
-          "id": "lbl2-beik10",
-          "text": "corpus callosum",
+          "id": "lbl3-7r6gtw",
+          "text": "Medial",
           "aliases": [],
           "hint": "",
           "note": "",
           "box": {
-            "x": 0.409,
-            "y": 0.205,
-            "w": 0.107,
-            "h": 0.084
+            "x": 0.19,
+            "y": 0.334,
+            "w": 0.133,
+            "h": 0.049
           },
           "pin": null
         },
         {
-          "id": "lbl3-5b0yka",
+          "id": "lbl4-wglbyv",
+          "text": "Lateral",
+          "aliases": [],
+          "hint": "",
+          "note": "",
+          "box": {
+            "x": 0.379,
+            "y": 0.332,
+            "w": 0.135,
+            "h": 0.049
+          },
+          "pin": null
+        },
+        {
+          "id": "lbl5-g4d8o7",
+          "text": "Inferior Caudal",
+          "aliases": [
+            "Inferior",
+            "Caudal"
+          ],
+          "hint": "",
+          "note": "",
+          "box": {
+            "x": 0.192,
+            "y": 0.883,
+            "w": 0.142,
+            "h": 0.095
+          },
+          "pin": null
+        },
+        {
+          "id": "lbl6-mp6axt",
+          "text": "Superior",
+          "aliases": [
+            "Cranial"
+          ],
+          "hint": "",
+          "note": "",
+          "box": {
+            "x": 0.662,
+            "y": 0.028,
+            "w": 0.166,
+            "h": 0.058
+          },
+          "pin": null
+        },
+        {
+          "id": "lbl7-il0akk",
+          "text": "Rostral",
+          "aliases": [
+            "Anterior"
+          ],
+          "hint": "",
+          "note": "",
+          "box": {
+            "x": 0.549,
+            "y": 0.138,
+            "w": 0.137,
+            "h": 0.052
+          },
+          "pin": null
+        },
+        {
+          "id": "lbl8-nlwxvr",
+          "text": "Neuraxis",
+          "aliases": [],
+          "hint": "",
+          "note": "",
+          "box": {
+            "x": 0.82,
+            "y": 0.191,
+            "w": 0.169,
+            "h": 0.048
+          },
+          "pin": null
+        },
+        {
+          "id": "lbl9-bniik5",
+          "text": "Ventral Anterior",
+          "aliases": [
+            "Ventral",
+            "Anterior"
+          ],
+          "hint": "",
+          "note": "",
+          "box": {
+            "x": 0.539,
+            "y": 0.397,
+            "w": 0.158,
+            "h": 0.096
+          },
+          "pin": null
+        },
+        {
+          "id": "lbl10-ut2gsk",
+          "text": "Dorsal Posterior",
+          "aliases": [
+            "Dorsal",
+            "Posterior"
+          ],
+          "hint": "",
+          "note": "",
+          "box": {
+            "x": 0.789,
+            "y": 0.398,
+            "w": 0.177,
+            "h": 0.095
+          },
+          "pin": null
+        },
+        {
+          "id": "lbl11-mouxme",
+          "text": "Inferior Caudal",
+          "aliases": [
+            "Inferior",
+            "Caudal"
+          ],
+          "hint": "",
+          "note": "",
+          "box": {
+            "x": 0.674,
+            "y": 0.882,
+            "w": 0.142,
+            "h": 0.095
+          },
+          "pin": null
+        }
+      ],
+      "covers": []
+    },
+    {
+      "id": "fig-ul06j6",
+      "type": "figure",
+      "title": "Anatomical Directions of the Brain and Neuraxis",
+      "prompt": "Identify the labeled structures on this figure.",
+      "image": "assets/images/figure-1-22-anatomical-orientation-p2-mhqt.webp",
+      "naturalWidth": 922,
+      "naturalHeight": 726,
+      "maskStyle": "solid",
+      "interactionStyle": "occlusion",
+      "attribution": {
+        "presetId": "kirby-2024",
+        "figureTitle": "",
+        "citation": "Kirby, E. D., Glenn, M. J., Sandstrom, N. J., & Williams, C. L. (2024). Introduction to Behavioral Neuroscience. OpenStax.",
+        "sourceUrl": "https://openstax.org/details/books/introduction-behavioral-neuroscience",
+        "license": "CC BY 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "modifications": ""
+      },
+      "labels": [
+        {
+          "id": "lbl1-8s7sdo",
+          "text": "Superior",
+          "aliases": [],
+          "hint": "",
+          "note": "",
+          "box": {
+            "x": 0.403,
+            "y": 0.018,
+            "w": 0.163,
+            "h": 0.061
+          },
+          "pin": null
+        },
+        {
+          "id": "lbl2-ymr7c9",
+          "text": "Neuraxis",
+          "aliases": [],
+          "hint": "",
+          "note": "",
+          "box": {
+            "x": 0.74,
+            "y": 0.108,
+            "w": 0.171,
+            "h": 0.054
+          },
+          "pin": null
+        },
+        {
+          "id": "lbl3-tpgbnb",
+          "text": "Rostral Anterior",
+          "aliases": [],
+          "hint": "",
+          "note": "",
+          "box": {
+            "x": 0.003,
+            "y": 0.206,
+            "w": 0.158,
+            "h": 0.103
+          },
+          "pin": null
+        },
+        {
+          "id": "lbl4-iadjcy",
+          "text": "Dorsal",
+          "aliases": [],
+          "hint": "",
+          "note": "",
+          "box": {
+            "x": 0.265,
+            "y": 0.236,
+            "w": 0.132,
+            "h": 0.09
+          },
+          "pin": null
+        },
+        {
+          "id": "lbl5-p480bo",
+          "text": "Ventral",
+          "aliases": [],
+          "hint": "",
+          "note": "",
+          "box": {
+            "x": 0.242,
+            "y": 0.296,
+            "w": 0.143,
+            "h": 0.091
+          },
+          "pin": null
+        },
+        {
+          "id": "lbl6-8g6jri",
+          "text": "Dorsal",
+          "aliases": [],
+          "hint": "",
+          "note": "",
+          "box": {
+            "x": 0.484,
+            "y": 0.427,
+            "w": 0.096,
+            "h": 0.163
+          },
+          "pin": null
+        },
+        {
+          "id": "lbl7-ir8169",
+          "text": "Ventral",
+          "aliases": [],
+          "hint": "",
+          "note": "",
+          "box": {
+            "x": 0.412,
+            "y": 0.448,
+            "w": 0.102,
+            "h": 0.18
+          },
+          "pin": null
+        },
+        {
+          "id": "lbl8-mdzmz6",
+          "text": "Caudal Posterior",
+          "aliases": [],
+          "hint": "",
+          "note": "",
+          "box": {
+            "x": 0.813,
+            "y": 0.427,
+            "w": 0.177,
+            "h": 0.105
+          },
+          "pin": null
+        },
+        {
+          "id": "lbl9-728e9u",
+          "text": "Caudal Inferior",
+          "aliases": [],
+          "hint": "",
+          "note": "",
+          "box": {
+            "x": 0.568,
+            "y": 0.863,
+            "w": 0.14,
+            "h": 0.104
+          },
+          "pin": null
+        }
+      ],
+      "covers": []
+    },
+    {
+      "id": "fig-rrcrls",
+      "type": "figure",
+      "title": "Planes of Orientation",
+      "prompt": "Identify the labeled structures on this figure.",
+      "image": "assets/images/figure-1-23-planes-of-orientation-p1-mngt.webp",
+      "naturalWidth": 1800,
+      "naturalHeight": 875,
+      "maskStyle": "solid",
+      "interactionStyle": "occlusion",
+      "attribution": {
+        "presetId": "kirby-2024",
+        "figureTitle": "",
+        "citation": "Kirby, E. D., Glenn, M. J., Sandstrom, N. J., & Williams, C. L. (2024). Introduction to Behavioral Neuroscience. OpenStax.",
+        "sourceUrl": "https://openstax.org/details/books/introduction-behavioral-neuroscience",
+        "license": "CC BY 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "modifications": ""
+      },
+      "labels": [
+        {
+          "id": "lbl1-tcc8wu",
+          "text": "Coronal",
+          "aliases": [
+            "frontal plane",
+            "coronal plane"
+          ],
+          "hint": "",
+          "note": "",
+          "box": {
+            "x": 0.301,
+            "y": 0.182,
+            "w": 0.091,
+            "h": 0.053
+          },
+          "pin": null
+        },
+        {
+          "id": "lbl2-6xinvr",
+          "text": "Horizontal/axial",
+          "aliases": [
+            "transverse plane",
+            "axial plane",
+            "horizontal plane"
+          ],
+          "hint": "",
+          "note": "",
+          "box": {
+            "x": 0.288,
+            "y": 0.344,
+            "w": 0.125,
+            "h": 0.101
+          },
+          "pin": null
+        },
+        {
+          "id": "lbl3-lr97n0",
+          "text": "Sagittal",
+          "aliases": [
+            "sagittal plane",
+            "longitudinal plane"
+          ],
+          "hint": "",
+          "note": "",
+          "box": {
+            "x": 0.301,
+            "y": 0.574,
+            "w": 0.091,
+            "h": 0.059
+          },
+          "pin": null
+        },
+        {
+          "id": "lbl4-6r8xig",
+          "text": "Coronal",
+          "aliases": [
+            "coronal section",
+            "frontal section"
+          ],
+          "hint": "",
+          "note": "",
+          "box": {
+            "x": 0.743,
+            "y": 0.108,
+            "w": 0.09,
+            "h": 0.053
+          },
+          "pin": null
+        },
+        {
+          "id": "lbl5-ap47zk",
+          "text": "Sagittal",
+          "aliases": [
+            "sagittal section",
+            "midsagittal section"
+          ],
+          "hint": "",
+          "note": "",
+          "box": {
+            "x": 0.879,
+            "y": 0.293,
+            "w": 0.09,
+            "h": 0.062
+          },
+          "pin": null
+        },
+        {
+          "id": "lbl6-uwgfva",
+          "text": "Horizontal/axial",
+          "aliases": [
+            "axial section",
+            "transverse section",
+            "horizontal section"
+          ],
+          "hint": "",
+          "note": "",
+          "box": {
+            "x": 0.743,
+            "y": 0.786,
+            "w": 0.124,
+            "h": 0.098
+          },
+          "pin": null
+        }
+      ],
+      "covers": []
+    },
+    {
+      "id": "fig-rtgg3k",
+      "type": "figure",
+      "title": "Planes of Orientation in MRI Imaging",
+      "prompt": "Identify the labeled structures on this figure.",
+      "image": "assets/images/figure-1-23-planes-of-orientation-p2-muka.webp",
+      "naturalWidth": 1788,
+      "naturalHeight": 927,
+      "maskStyle": "solid",
+      "interactionStyle": "occlusion",
+      "attribution": {
+        "presetId": "kirby-2024",
+        "figureTitle": "",
+        "citation": "Kirby, E. D., Glenn, M. J., Sandstrom, N. J., & Williams, C. L. (2024). Introduction to Behavioral Neuroscience. OpenStax.",
+        "sourceUrl": "https://openstax.org/details/books/introduction-behavioral-neuroscience",
+        "license": "CC BY 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "modifications": ""
+      },
+      "labels": [
+        {
+          "id": "lbl1-z080fo",
+          "text": "Sagittal",
+          "aliases": [
+            "sagittal plane",
+            "sagittal view"
+          ],
+          "hint": "",
+          "note": "",
+          "box": {
+            "x": 0.177,
+            "y": 0.26,
+            "w": 0.09,
+            "h": 0.056
+          },
+          "pin": null
+        },
+        {
+          "id": "lbl2-x9lkir",
+          "text": "Horizontal/axial",
+          "aliases": [
+            "axial",
+            "horizontal plane",
+            "transverse plane"
+          ],
+          "hint": "",
+          "note": "",
+          "box": {
+            "x": 0.414,
+            "y": 0.26,
+            "w": 0.173,
+            "h": 0.056
+          },
+          "pin": null
+        },
+        {
+          "id": "lbl3-do8cuz",
+          "text": "Coronal",
+          "aliases": [
+            "coronal plane",
+            "coronal view",
+            "frontal plane"
+          ],
+          "hint": "",
+          "note": "",
+          "box": {
+            "x": 0.746,
+            "y": 0.26,
+            "w": 0.091,
+            "h": 0.049
+          },
+          "pin": null
+        }
+      ],
+      "covers": []
+    },
+    {
+      "id": "fig-oh9zvw",
+      "type": "figure",
+      "title": "Major Sulci and Fissures of the Human Brain",
+      "prompt": "Identify the labeled structures on this figure.",
+      "image": "assets/images/figure-1-29-basic-cortical-features-lateral-mzvq.webp",
+      "naturalWidth": 957,
+      "naturalHeight": 896,
+      "maskStyle": "solid",
+      "interactionStyle": "occlusion",
+      "attribution": {
+        "presetId": "kirby-2024",
+        "figureTitle": "",
+        "citation": "Kirby, E. D., Glenn, M. J., Sandstrom, N. J., & Williams, C. L. (2024). Introduction to Behavioral Neuroscience. OpenStax.",
+        "sourceUrl": "https://openstax.org/details/books/introduction-behavioral-neuroscience",
+        "license": "CC BY 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "modifications": ""
+      },
+      "labels": [
+        {
+          "id": "lbl1-1ny5mk",
           "text": "central sulcus",
           "aliases": [
-            "central fissure",
-            "sulcus of Rolando"
+            "sulcus of Rolando",
+            "Rolandic sulcus"
           ],
           "hint": "",
           "note": "",
           "box": {
-            "x": 0.751,
-            "y": 0.108,
-            "w": 0.082,
-            "h": 0.085
+            "x": 0.5,
+            "y": 0.013,
+            "w": 0.156,
+            "h": 0.11
           },
           "pin": null
         },
         {
-          "id": "lbl5-rtpd2b",
-          "text": "gyrus",
-          "aliases": [
-            "gyri"
-          ],
-          "hint": "",
-          "note": "",
-          "box": {
-            "x": 0.109,
-            "y": 0.294,
-            "w": 0.068,
-            "h": 0.049
-          },
-          "pin": null
-        },
-        {
-          "id": "lbl6-npypg5",
-          "text": "sulcus",
-          "aliases": [
-            "sulci"
-          ],
-          "hint": "",
-          "note": "",
-          "box": {
-            "x": 0.061,
-            "y": 0.348,
-            "w": 0.079,
-            "h": 0.042
-          },
-          "pin": null
-        },
-        {
-          "id": "lbl8-gfvfmt",
-          "text": "cerebral cortex",
-          "aliases": [],
-          "hint": "",
-          "note": "",
-          "box": {
-            "x": 0.014,
-            "y": 0.632,
-            "w": 0.096,
-            "h": 0.086
-          },
-          "pin": null
-        },
-        {
-          "id": "lbl9-l0kugp",
-          "text": "cerebral hemispheres",
-          "aliases": [
-            "cerebrum",
-            "cerebral hemisphere"
-          ],
-          "hint": "",
-          "note": "",
-          "box": {
-            "x": 0.239,
-            "y": 0.736,
-            "w": 0.146,
-            "h": 0.092
-          },
-          "pin": null
-        },
-        {
-          "id": "lbl10-hpa9nd",
-          "text": "lateral sulcus",
+          "id": "lbl3-sfafy0",
+          "text": "lateral sulcus (Sylvian fissure)",
           "aliases": [
             "lateral sulcus",
             "Sylvian fissure",
@@ -1104,10 +2057,10 @@
           "hint": "",
           "note": "",
           "box": {
-            "x": 0.509,
-            "y": 0.703,
-            "w": 0.177,
-            "h": 0.093
+            "x": 0.007,
+            "y": 0.81,
+            "w": 0.348,
+            "h": 0.12
           },
           "pin": null
         }
@@ -1115,13 +2068,13 @@
       "covers": []
     },
     {
-      "id": "fig-62ybg9",
+      "id": "fig-alu7rv",
       "type": "figure",
-      "title": "Anatomy of the Cerebral Cortex and Lobes",
+      "title": "Coronal Section of the Cerebrum",
       "prompt": "Identify the labeled structures on this figure.",
-      "image": "assets/images/figure-1-30-lobes-of-the-cortex-p4q1.webp",
-      "naturalWidth": 1800,
-      "naturalHeight": 652,
+      "image": "assets/images/figure-1-29-basic-cortical-features-slice-n5yh.webp",
+      "naturalWidth": 1111,
+      "naturalHeight": 851,
       "maskStyle": "solid",
       "interactionStyle": "occlusion",
       "attribution": {
@@ -1135,7 +2088,142 @@
       },
       "labels": [
         {
-          "id": "lbl1-pw8xhs",
+          "id": "lbl1-wprjot",
+          "text": "longitudinal fissure",
+          "aliases": [
+            "cerebral fissure",
+            "medial longitudinal fissure",
+            "interhemispheric fissure"
+          ],
+          "hint": "",
+          "note": "",
+          "box": {
+            "x": 0.633,
+            "y": 0.016,
+            "w": 0.359,
+            "h": 0.063
+          },
+          "pin": null
+        },
+        {
+          "id": "lbl2-a3hken",
+          "text": "corpus callosum",
+          "aliases": [],
+          "hint": "",
+          "note": "",
+          "box": {
+            "x": 0.693,
+            "y": 0.126,
+            "w": 0.179,
+            "h": 0.109
+          },
+          "pin": null
+        },
+        {
+          "id": "lbl3-zbdqno",
+          "text": "gyrus",
+          "aliases": [
+            "gyri"
+          ],
+          "hint": "",
+          "note": "",
+          "box": {
+            "x": 0.166,
+            "y": 0.249,
+            "w": 0.11,
+            "h": 0.06
+          },
+          "pin": null
+        },
+        {
+          "id": "lbl4-9epeqf",
+          "text": "sulcus",
+          "aliases": [
+            "sulci",
+            "fissure"
+          ],
+          "hint": "",
+          "note": "",
+          "box": {
+            "x": 0.083,
+            "y": 0.324,
+            "w": 0.129,
+            "h": 0.053
+          },
+          "pin": null
+        },
+        {
+          "id": "lbl5-250fc1",
+          "text": "cerebral nuclei",
+          "aliases": [
+            "basal nuclei",
+            "basal ganglia"
+          ],
+          "hint": "",
+          "note": "",
+          "box": {
+            "x": 0.029,
+            "y": 0.494,
+            "w": 0.157,
+            "h": 0.116
+          },
+          "pin": null
+        },
+        {
+          "id": "lbl6-znqj9t",
+          "text": "cerebral cortex",
+          "aliases": [],
+          "hint": "",
+          "note": "",
+          "box": {
+            "x": 0.001,
+            "y": 0.724,
+            "w": 0.158,
+            "h": 0.116
+          },
+          "pin": null
+        },
+        {
+          "id": "lbl7-492ws7",
+          "text": "cerebral hemispheres",
+          "aliases": [
+            "cerebrum"
+          ],
+          "hint": "",
+          "note": "",
+          "box": {
+            "x": 0.395,
+            "y": 0.87,
+            "w": 0.247,
+            "h": 0.125
+          },
+          "pin": null
+        }
+      ],
+      "covers": []
+    },
+    {
+      "id": "fig-63fbgm",
+      "type": "figure",
+      "title": "Lobes and Landmarks of the Brain (Lateral View)",
+      "prompt": "Identify the labeled structures on this figure.",
+      "image": "assets/images/figure-1-30-lobes-of-the-cortex-lateral-nsfp.webp",
+      "naturalWidth": 864,
+      "naturalHeight": 706,
+      "maskStyle": "solid",
+      "interactionStyle": "occlusion",
+      "attribution": {
+        "presetId": "kirby-2024",
+        "figureTitle": "",
+        "citation": "Kirby, E. D., Glenn, M. J., Sandstrom, N. J., & Williams, C. L. (2024). Introduction to Behavioral Neuroscience. OpenStax.",
+        "sourceUrl": "https://openstax.org/details/books/introduction-behavioral-neuroscience",
+        "license": "CC BY 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "modifications": ""
+      },
+      "labels": [
+        {
+          "id": "lbl1-o193vr",
           "text": "motor cortex",
           "aliases": [
             "primary motor cortex",
@@ -1144,48 +2232,80 @@
           "hint": "",
           "note": "",
           "box": {
-            "x": 0.14,
+            "x": 0.325,
             "y": 0.019,
-            "w": 0.076,
-            "h": 0.116
+            "w": 0.152,
+            "h": 0.113
           },
           "pin": null
         },
         {
-          "id": "lbl2-jh8nfp",
+          "id": "lbl2-8smzsk",
           "text": "central sulcus",
           "aliases": [
             "central fissure",
-            "Rolandic fissure"
+            "sulcus of Rolando"
           ],
           "hint": "",
           "note": "",
           "box": {
-            "x": 0.249,
+            "x": 0.57,
             "y": 0.03,
-            "w": 0.08,
-            "h": 0.123
+            "w": 0.163,
+            "h": 0.12
           },
           "pin": null
         },
         {
-          "id": "lbl3-tu9rbd",
+          "id": "lbl3-5mcijl",
           "text": "Frontal",
           "aliases": [
-            "Frontal lobe"
+            "frontal lobe"
           ],
           "hint": "",
           "note": "",
           "box": {
-            "x": 0.081,
-            "y": 0.162,
-            "w": 0.079,
-            "h": 0.066
+            "x": 0.192,
+            "y": 0.164,
+            "w": 0.159,
+            "h": 0.061
           },
           "pin": null
         },
         {
-          "id": "lbl4-uf30xo",
+          "id": "lbl4-7e404a",
+          "text": "Parietal",
+          "aliases": [
+            "parietal lobe"
+          ],
+          "hint": "",
+          "note": "",
+          "box": {
+            "x": 0.692,
+            "y": 0.204,
+            "w": 0.177,
+            "h": 0.06
+          },
+          "pin": null
+        },
+        {
+          "id": "lbl6-9arybg",
+          "text": "Occipital",
+          "aliases": [
+            "occipital lobe"
+          ],
+          "hint": "",
+          "note": "",
+          "box": {
+            "x": 0.749,
+            "y": 0.588,
+            "w": 0.2,
+            "h": 0.071
+          },
+          "pin": null
+        },
+        {
+          "id": "lbl7-q8wmph",
           "text": "prefrontal cortex",
           "aliases": [
             "PFC"
@@ -1193,104 +2313,93 @@
           "hint": "",
           "note": "",
           "box": {
-            "x": 0,
-            "y": 0.344,
-            "w": 0.106,
-            "h": 0.12
-          },
-          "pin": null
-        },
-        {
-          "id": "lbl5-l4n3j0",
-          "text": "lateral sulcus",
-          "aliases": [
-            "Sylvian fissure"
-          ],
-          "hint": "",
-          "note": "",
-          "box": {
-            "x": 0.036,
-            "y": 0.514,
-            "w": 0.076,
+            "x": 0.004,
+            "y": 0.341,
+            "w": 0.229,
             "h": 0.122
           },
           "pin": null
         },
         {
-          "id": "lbl6-ug6gyb",
+          "id": "lbl8-6aeita",
+          "text": "lateral sulcus",
+          "aliases": [
+            "Sylvian fissure",
+            "lateral fissure"
+          ],
+          "hint": "",
+          "note": "",
+          "box": {
+            "x": 0.089,
+            "y": 0.511,
+            "w": 0.154,
+            "h": 0.124
+          },
+          "pin": null
+        },
+        {
+          "id": "lbl9-021mss",
           "text": "Temporal",
           "aliases": [
-            "Temporal lobe"
+            "temporal lobe"
           ],
           "hint": "",
           "note": "",
           "box": {
-            "x": 0.111,
-            "y": 0.635,
-            "w": 0.104,
-            "h": 0.071
+            "x": 0.259,
+            "y": 0.636,
+            "w": 0.214,
+            "h": 0.066
           },
           "pin": null
-        },
+        }
+      ],
+      "covers": [
         {
-          "id": "lbl7-oljy7c",
-          "text": "Parietal",
-          "aliases": [
-            "Parietal lobe"
-          ],
-          "hint": "",
-          "note": "",
+          "id": "cov-9a2ld7",
+          "fill": "#ffffff",
           "box": {
-            "x": 0.303,
-            "y": 0.203,
-            "w": 0.087,
-            "h": 0.063
-          },
-          "pin": null
-        },
+            "x": 0.8016,
+            "y": 0.3162,
+            "w": 0.1906,
+            "h": 0.1785
+          }
+        }
+      ]
+    },
+    {
+      "id": "fig-g36e3r",
+      "type": "figure",
+      "title": "Mid-sagittal Slice View of the Brain",
+      "prompt": "Identify the labeled structures on this figure.",
+      "image": "assets/images/figure-1-30-lobes-of-the-cortex-midsag-nyj7.webp",
+      "naturalWidth": 537,
+      "naturalHeight": 621,
+      "maskStyle": "solid",
+      "interactionStyle": "occlusion",
+      "attribution": {
+        "presetId": "kirby-2024",
+        "figureTitle": "",
+        "citation": "Kirby, E. D., Glenn, M. J., Sandstrom, N. J., & Williams, C. L. (2024). Introduction to Behavioral Neuroscience. OpenStax.",
+        "sourceUrl": "https://openstax.org/details/books/introduction-behavioral-neuroscience",
+        "license": "CC BY 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "modifications": ""
+      },
+      "labels": [
         {
-          "id": "lbl8-w4ppvp",
-          "text": "parieto-occipital sulcus",
-          "aliases": [
-            "parieto-occipital fissure"
-          ],
-          "hint": "",
-          "note": "",
-          "box": {
-            "x": 0.348,
-            "y": 0.317,
-            "w": 0.097,
-            "h": 0.178
-          },
-          "pin": null
-        },
-        {
-          "id": "lbl9-f5dlfv",
-          "text": "Occipital",
-          "aliases": [
-            "Occipital lobe"
-          ],
-          "hint": "",
-          "note": "",
-          "box": {
-            "x": 0.328,
-            "y": 0.587,
-            "w": 0.097,
-            "h": 0.073
-          },
-          "pin": null
-        },
-        {
-          "id": "lbl10-62h5fb",
+          "id": "lbl1-ig6hpp",
           "text": "corpus callosum",
-          "aliases": [],
+          "aliases": [
+            "CC"
+          ],
           "hint": "",
           "note": "",
           "box": {
-            "x": 0.796,
-            "y": 0.1,
-            "w": 0.103,
-            "h": 0.118
+            "x": 0.518,
+            "y": 0.021,
+            "w": 0.336,
+            "h": 0.125
           },
           "pin": null
         }
@@ -1298,13 +2407,13 @@
       "covers": []
     },
     {
-      "id": "fig-zdmgfj",
+      "id": "fig-lpg1x5",
       "type": "figure",
       "title": "Structures of the Limbic System",
       "prompt": "Identify the labeled structures on this figure.",
-      "image": "assets/images/figure-1-31-limbic-system-pci5.webp",
-      "naturalWidth": 1300,
-      "naturalHeight": 465,
+      "image": "assets/images/figure-1-31-limbic-system-o36r.webp",
+      "naturalWidth": 549,
+      "naturalHeight": 398,
       "maskStyle": "solid",
       "interactionStyle": "occlusion",
       "attribution": {
@@ -1318,121 +2427,107 @@
       },
       "labels": [
         {
-          "id": "lbl1-f978cj",
+          "id": "lbl1-nbnj3q",
           "text": "Olfactory bulb",
           "aliases": [],
           "hint": "",
           "note": "",
           "box": {
-            "x": 0.01,
-            "y": 0.034,
-            "w": 0.127,
-            "h": 0.063
+            "x": 0.009,
+            "y": 0.02,
+            "w": 0.28,
+            "h": 0.073
           },
           "pin": null
         },
         {
-          "id": "lbl2-45nt4o",
+          "id": "lbl2-gszqld",
           "text": "Cingulate gyrus",
-          "aliases": [
-            "cingulate cortex"
-          ],
+          "aliases": [],
           "hint": "",
           "note": "",
           "box": {
-            "x": 0.279,
-            "y": 0.036,
-            "w": 0.139,
-            "h": 0.063
+            "x": 0.646,
+            "y": 0.023,
+            "w": 0.31,
+            "h": 0.07
           },
           "pin": null
         },
         {
-          "id": "lbl3-4325jp",
+          "id": "lbl3-14czkl",
           "text": "Septum",
           "aliases": [
-            "septal area",
-            "septal nuclei"
+            "Septal area",
+            "Septal nuclei"
           ],
           "hint": "",
           "note": "",
           "box": {
-            "x": 0.347,
-            "y": 0.143,
-            "w": 0.075,
-            "h": 0.052
+            "x": 0.805,
+            "y": 0.148,
+            "w": 0.16,
+            "h": 0.07
           },
           "pin": null
         },
         {
-          "id": "lbl4-f2omz1",
+          "id": "lbl4-5ah5om",
           "text": "Fornix",
           "aliases": [],
           "hint": "",
           "note": "",
           "box": {
-            "x": 0.375,
-            "y": 0.241,
-            "w": 0.062,
-            "h": 0.052
+            "x": 0.872,
+            "y": 0.263,
+            "w": 0.128,
+            "h": 0.056
           },
           "pin": null
         },
         {
-          "id": "lbl5-7w05hx",
+          "id": "lbl5-xl9sqj",
           "text": "Amygdala",
           "aliases": [
-            "amygdaloid complex",
-            "amygdaloid body"
+            "Amygdaloid body"
           ],
           "hint": "",
           "note": "",
           "box": {
-            "x": 0.064,
-            "y": 0.7,
-            "w": 0.094,
-            "h": 0.064
+            "x": 0.136,
+            "y": 0.799,
+            "w": 0.206,
+            "h": 0.069
           },
           "pin": null
         },
         {
-          "id": "lbl6-nlpanr",
+          "id": "lbl6-m5i262",
           "text": "Hippocampus",
           "aliases": [
-            "hippocampal formation"
+            "Hippocampal formation"
           ],
           "hint": "",
           "note": "",
           "box": {
-            "x": 0.145,
-            "y": 0.789,
-            "w": 0.125,
-            "h": 0.06
+            "x": 0.328,
+            "y": 0.899,
+            "w": 0.279,
+            "h": 0.07
           },
           "pin": null
         }
       ],
-      "covers": [
-        {
-          "id": "cov-7xhn9n",
-          "fill": "#c1bfb7",
-          "box": {
-            "x": 0.6084,
-            "y": 0.8023,
-            "w": 0.2825,
-            "h": 0.1977
-          }
-        }
-      ]
+      "covers": []
     },
     {
-      "id": "fig-ur9j7y",
+      "id": "fig-4ym3no",
       "type": "figure",
-      "title": "Anatomy of the Thalamus and Hypothalamus",
+      "title": "Diencephalon: Thalamus and Hypothalamus",
       "prompt": "Identify the labeled structures on this figure.",
-      "image": "assets/images/figure-1-33-diencephalon-ppa4.webp",
-      "naturalWidth": 1800,
-      "naturalHeight": 834,
+      "image": "assets/images/figure-1-33-diencephalon-o7wb.webp",
+      "naturalWidth": 660,
+      "naturalHeight": 564,
       "maskStyle": "solid",
       "interactionStyle": "occlusion",
       "attribution": {
@@ -1446,55 +2541,46 @@
       },
       "labels": [
         {
-          "id": "lbl1-cibex0",
+          "id": "lbl1-ky1yan",
           "text": "Thalamus",
-          "aliases": [],
+          "aliases": [
+            "dorsal thalamus"
+          ],
           "hint": "",
           "note": "",
           "box": {
-            "x": 0.277,
-            "y": 0.161,
-            "w": 0.106,
-            "h": 0.049
+            "x": 0.716,
+            "y": 0.025,
+            "w": 0.284,
+            "h": 0.071
           },
           "pin": null
         },
         {
-          "id": "lbl2-zvyhol",
+          "id": "lbl2-vc1t5o",
           "text": "Hypothalamus",
           "aliases": [],
           "hint": "",
           "note": "",
           "box": {
-            "x": 0.047,
-            "y": 0.695,
-            "w": 0.163,
-            "h": 0.061
+            "x": 0.038,
+            "y": 0.883,
+            "w": 0.457,
+            "h": 0.089
           },
           "pin": null
         }
       ],
-      "covers": [
-        {
-          "id": "cov-8q4b8a",
-          "fill": "#ffffff",
-          "box": {
-            "x": 0.5138,
-            "y": 0.7731,
-            "w": 0.3482,
-            "h": 0.156
-          }
-        }
-      ]
+      "covers": []
     },
     {
-      "id": "fig-9kkqdn",
+      "id": "fig-nlnzky",
       "type": "figure",
-      "title": "Anatomy of the Human Brainstem",
+      "title": "Brainstem Structures and Midbrain Regions",
       "prompt": "Identify the labeled structures on this figure.",
-      "image": "assets/images/figure-1-34-brainstem-pt8k.webp",
-      "naturalWidth": 1275,
-      "naturalHeight": 404,
+      "image": "assets/images/figure-1-34-brainstem-oarc.webp",
+      "naturalWidth": 635,
+      "naturalHeight": 319,
       "maskStyle": "solid",
       "interactionStyle": "occlusion",
       "attribution": {
@@ -1508,7 +2594,7 @@
       },
       "labels": [
         {
-          "id": "lbl1-ss84d4",
+          "id": "lbl1-knzugh",
           "text": "Red nucleus",
           "aliases": [
             "nucleus ruber"
@@ -1516,15 +2602,15 @@
           "hint": "",
           "note": "",
           "box": {
-            "x": 0.338,
-            "y": 0.226,
-            "w": 0.091,
-            "h": 0.058
+            "x": 0.685,
+            "y": 0.208,
+            "w": 0.173,
+            "h": 0.068
           },
           "pin": null
         },
         {
-          "id": "lbl2-1sw0zz",
+          "id": "lbl2-x72tl6",
           "text": "Substantia nigra",
           "aliases": [
             "SN"
@@ -1532,15 +2618,15 @@
           "hint": "",
           "note": "",
           "box": {
-            "x": 0.341,
-            "y": 0.32,
-            "w": 0.118,
-            "h": 0.063
+            "x": 0.692,
+            "y": 0.328,
+            "w": 0.225,
+            "h": 0.074
           },
           "pin": null
         },
         {
-          "id": "lbl3-x7g5bl",
+          "id": "lbl3-180lkr",
           "text": "Midbrain: tectum",
           "aliases": [
             "tectum",
@@ -1549,15 +2635,15 @@
           "hint": "",
           "note": "",
           "box": {
-            "x": 0.354,
-            "y": 0.429,
-            "w": 0.15,
-            "h": 0.066
+            "x": 0.716,
+            "y": 0.467,
+            "w": 0.284,
+            "h": 0.074
           },
           "pin": null
         },
         {
-          "id": "lbl4-lj8hk7",
+          "id": "lbl4-mxxz4i",
           "text": "4th ventricle",
           "aliases": [
             "fourth ventricle"
@@ -1565,15 +2651,15 @@
           "hint": "",
           "note": "",
           "box": {
-            "x": 0.343,
-            "y": 0.605,
-            "w": 0.075,
-            "h": 0.064
+            "x": 0.66,
+            "y": 0.687,
+            "w": 0.175,
+            "h": 0.062
           },
           "pin": null
         },
         {
-          "id": "lbl5-6n42kt",
+          "id": "lbl5-et2glx",
           "text": "Ventral tegmental area",
           "aliases": [
             "VTA"
@@ -1581,15 +2667,15 @@
           "hint": "",
           "note": "",
           "box": {
-            "x": 0.322,
-            "y": 0.67,
-            "w": 0.157,
-            "h": 0.056
+            "x": 0.653,
+            "y": 0.767,
+            "w": 0.306,
+            "h": 0.071
           },
           "pin": null
         },
         {
-          "id": "lbl6-otuz7z",
+          "id": "lbl6-x5yam7",
           "text": "Reticular formation",
           "aliases": [
             "RF"
@@ -1597,15 +2683,15 @@
           "hint": "",
           "note": "",
           "box": {
-            "x": 0.322,
-            "y": 0.762,
-            "w": 0.137,
-            "h": 0.053
+            "x": 0.653,
+            "y": 0.888,
+            "w": 0.266,
+            "h": 0.058
           },
           "pin": null
         },
         {
-          "id": "lbl7-26ptnq",
+          "id": "lbl7-fr7vwj",
           "text": "Medulla",
           "aliases": [
             "medulla oblongata"
@@ -1613,29 +2699,29 @@
           "hint": "",
           "note": "",
           "box": {
-            "x": 0.109,
-            "y": 0.745,
-            "w": 0.077,
-            "h": 0.061
+            "x": 0.225,
+            "y": 0.865,
+            "w": 0.144,
+            "h": 0.07
           },
           "pin": null
         },
         {
-          "id": "lbl8-1jdwwr",
+          "id": "lbl8-q4ujdr",
           "text": "Pons",
           "aliases": [],
           "hint": "",
           "note": "",
           "box": {
-            "x": 0.099,
-            "y": 0.609,
-            "w": 0.053,
-            "h": 0.061
+            "x": 0.206,
+            "y": 0.693,
+            "w": 0.094,
+            "h": 0.069
           },
           "pin": null
         },
         {
-          "id": "lbl9-wcyui2",
+          "id": "lbl9-dw7aid",
           "text": "Midbrain: tegmentum",
           "aliases": [
             "tegmentum",
@@ -1644,26 +2730,300 @@
           "hint": "",
           "note": "",
           "box": {
-            "x": 0,
-            "y": 0.496,
-            "w": 0.104,
-            "h": 0.128
+            "x": 0.002,
+            "y": 0.548,
+            "w": 0.202,
+            "h": 0.156
           },
           "pin": null
         }
       ],
-      "covers": [
+      "covers": []
+    },
+    {
+      "id": "fig-elg7qx",
+      "type": "figure",
+      "title": "Reflex Arc Components",
+      "prompt": "Identify the labeled structures on this figure.",
+      "image": "assets/images/figure-1-20-afferent-efferent-and-interneurons-mo99.webp",
+      "naturalWidth": 1597,
+      "naturalHeight": 1094,
+      "maskStyle": "solid",
+      "interactionStyle": "occlusion",
+      "attribution": {
+        "presetId": "kirby-2024",
+        "figureTitle": "",
+        "citation": "Kirby, E. D., Glenn, M. J., Sandstrom, N. J., & Williams, C. L. (2024). Introduction to Behavioral Neuroscience. OpenStax.",
+        "sourceUrl": "https://openstax.org/details/books/introduction-behavioral-neuroscience",
+        "license": "CC BY 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "modifications": ""
+      },
+      "labels": [
         {
-          "id": "cov-q2fsj8",
-          "fill": "#bfb9b3",
+          "id": "lbl2-x2lyjr",
+          "text": "sensory neuron",
+          "aliases": [
+            "afferent neuron",
+            "sensory neuron"
+          ],
+          "hint": "",
+          "note": "",
           "box": {
-            "x": 0.6728,
-            "y": 0.7915,
-            "w": 0.2365,
-            "h": 0.2085
-          }
+            "x": 0.65,
+            "y": 0.149,
+            "w": 0.119,
+            "h": 0.129
+          },
+          "pin": null
+        },
+        {
+          "id": "lbl4-pu7crp",
+          "text": "interneuron",
+          "aliases": [
+            "relay neuron",
+            "association neuron"
+          ],
+          "hint": "",
+          "note": "",
+          "box": {
+            "x": 0.281,
+            "y": 0.7,
+            "w": 0.142,
+            "h": 0.044
+          },
+          "pin": null
+        },
+        {
+          "id": "lbl5-n830g1",
+          "text": "motor neuron",
+          "aliases": [
+            "efferent neuron",
+            "motor neuron"
+          ],
+          "hint": "",
+          "note": "",
+          "box": {
+            "x": 0.5703,
+            "y": 0.6789,
+            "w": 0.102,
+            "h": 0.129
+          },
+          "pin": null
         }
-      ]
+      ],
+      "covers": []
+    },
+    {
+      "id": "fig-n8cv37",
+      "type": "figure",
+      "title": "Spinal Cord Segments, Nerves, and Dermatomes",
+      "prompt": "Identify the labeled structures on this figure.",
+      "image": "assets/images/figure-1-25-spinal-nerve-organization-nubv.webp",
+      "naturalWidth": 1100,
+      "naturalHeight": 846,
+      "maskStyle": "solid",
+      "interactionStyle": "occlusion",
+      "attribution": {
+        "presetId": "kirby-2024",
+        "figureTitle": "",
+        "citation": "Kirby, E. D., Glenn, M. J., Sandstrom, N. J., & Williams, C. L. (2024). Introduction to Behavioral Neuroscience. OpenStax.",
+        "sourceUrl": "https://openstax.org/details/books/introduction-behavioral-neuroscience",
+        "license": "CC BY 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "modifications": ""
+      },
+      "labels": [
+        {
+          "id": "lbl3-njwae1",
+          "text": "Medulla",
+          "aliases": [
+            "medulla oblongata"
+          ],
+          "hint": "",
+          "note": "",
+          "box": {
+            "x": 0.48,
+            "y": 0.197,
+            "w": 0.078,
+            "h": 0.033
+          },
+          "pin": null
+        },
+        {
+          "id": "lbl4-z0263o",
+          "text": "Cervical",
+          "aliases": [
+            "cervical spine",
+            "cervical segment"
+          ],
+          "hint": "",
+          "note": "",
+          "box": {
+            "x": 0.48,
+            "y": 0.266,
+            "w": 0.078,
+            "h": 0.032
+          },
+          "pin": null
+        },
+        {
+          "id": "lbl5-a2xvxj",
+          "text": "Thoracic",
+          "aliases": [
+            "thoracic spine",
+            "thoracic segment"
+          ],
+          "hint": "",
+          "note": "",
+          "box": {
+            "x": 0.474,
+            "y": 0.386,
+            "w": 0.084,
+            "h": 0.033
+          },
+          "pin": null
+        },
+        {
+          "id": "lbl6-n7ebi6",
+          "text": "Lumbar",
+          "aliases": [
+            "lumbar spine",
+            "lumbar segment"
+          ],
+          "hint": "",
+          "note": "",
+          "box": {
+            "x": 0.483,
+            "y": 0.497,
+            "w": 0.076,
+            "h": 0.032
+          },
+          "pin": null
+        },
+        {
+          "id": "lbl7-j4ywxf",
+          "text": "Sacral",
+          "aliases": [
+            "sacrum",
+            "sacral segment"
+          ],
+          "hint": "",
+          "note": "",
+          "box": {
+            "x": 0.495,
+            "y": 0.562,
+            "w": 0.063,
+            "h": 0.031
+          },
+          "pin": null
+        },
+        {
+          "id": "lbl8-1ovj2d",
+          "text": "Coccyx",
+          "aliases": [
+            "coccygeal segment",
+            "tailbone"
+          ],
+          "hint": "",
+          "note": "",
+          "box": {
+            "x": 0.486,
+            "y": 0.607,
+            "w": 0.072,
+            "h": 0.036
+          },
+          "pin": null
+        }
+      ],
+      "covers": []
+    },
+    {
+      "id": "fig-mgum8k",
+      "type": "figure",
+      "title": "Spinal Cord Cross-Section Anatomy",
+      "prompt": "Identify the labeled structures on this figure.",
+      "image": "assets/images/figure-1-26-spinal-cord-organization-o7ea.webp",
+      "naturalWidth": 1063,
+      "naturalHeight": 444,
+      "maskStyle": "solid",
+      "interactionStyle": "occlusion",
+      "attribution": {
+        "presetId": "kirby-2024",
+        "figureTitle": "",
+        "citation": "Kirby, E. D., Glenn, M. J., Sandstrom, N. J., & Williams, C. L. (2024). Introduction to Behavioral Neuroscience. OpenStax.",
+        "sourceUrl": "https://openstax.org/details/books/introduction-behavioral-neuroscience",
+        "license": "CC BY 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "modifications": ""
+      },
+      "labels": [
+        {
+          "id": "lbl1-hq7pfv",
+          "text": "Dorsal",
+          "aliases": [
+            "Posterior"
+          ],
+          "hint": "",
+          "note": "",
+          "box": {
+            "x": 0.286,
+            "y": 0.186,
+            "w": 0.09,
+            "h": 0.064
+          },
+          "pin": null
+        },
+        {
+          "id": "lbl2-a07a2j",
+          "text": "Ventral",
+          "aliases": [
+            "Anterior"
+          ],
+          "hint": "",
+          "note": "",
+          "box": {
+            "x": 0.258,
+            "y": 0.71,
+            "w": 0.098,
+            "h": 0.064
+          },
+          "pin": null
+        },
+        {
+          "id": "lbl3-hd0w3n",
+          "text": "White matter",
+          "aliases": [
+            "Substantia alba"
+          ],
+          "hint": "",
+          "note": "",
+          "box": {
+            "x": 0.049,
+            "y": 0.538,
+            "w": 0.091,
+            "h": 0.134
+          },
+          "pin": null
+        },
+        {
+          "id": "lbl4-gy62gb",
+          "text": "Central canal",
+          "aliases": [
+            "Spinal canal"
+          ],
+          "hint": "",
+          "note": "",
+          "box": {
+            "x": 0.102,
+            "y": 0.717,
+            "w": 0.096,
+            "h": 0.135
+          },
+          "pin": null
+        }
+      ],
+      "covers": []
     },
     {
       "id": "fig-tw602j",
