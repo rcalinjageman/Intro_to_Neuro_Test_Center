@@ -103,70 +103,75 @@ export async function renderMaskedFigurePng(item, imageUrl, {
     );
   }
 
-  // 3. Assign letters a, b, c, d... and paint opaque occlusion boxes / pins
+  // 3. Assign letters a, b, c, d... and paint print-crisp occlusion boxes & high-contrast badges
   const callouts = assignFigureCallouts(item.labels || [], { groupDuplicates });
   const isPinMode = item.interactionStyle === 'pin';
-  const baseFont = Math.max(14, Math.min(26, Math.round(Math.min(w, h) * 0.036)));
 
-  for (const c of callouts) {
-    if (isPinMode && c.pins.length) {
-      const r = Math.max(12, Math.round(baseFont * 0.78));
-      for (const pin of c.pins) {
-        const cx = pin.x * w;
-        const cy = pin.y * h;
-        ctx.beginPath();
-        ctx.arc(cx, cy, r, 0, Math.PI * 2);
-        ctx.fillStyle = '#0f6277';
+  // Scale callout badges relative to image width so letters stay ~12-14pt when printed at 6.2" wide
+  const targetBadgeR = Math.max(15, Math.min(28, Math.round(w * 0.022)));
+  const borderWidth = Math.max(2, Math.round(w * 0.0024));
+
+  // Pass A: Paint all opaque occlusion rectangles first so badges never get clipped by neighboring boxes
+  if (!isPinMode) {
+    for (const c of callouts) {
+      for (const box of c.boxes) {
+        const rx = Math.max(0, Math.floor(box.x * w) - 3);
+        const ry = Math.max(0, Math.floor(box.y * h) - 3);
+        const rw = Math.min(w - rx, Math.ceil(box.w * w) + 6);
+        const rh = Math.min(h - ry, Math.ceil(box.h * h) + 6);
+        const radius = Math.min(8, Math.round(Math.min(rw, rh) * 0.22));
+
+        drawRoundedRect(ctx, rx, ry, rw, rh, radius);
+        ctx.fillStyle = '#f8fafc';
         ctx.fill();
-        ctx.lineWidth = Math.max(2, r * 0.16);
-        ctx.strokeStyle = '#ffffff';
+        ctx.lineWidth = borderWidth;
+        ctx.strokeStyle = '#334155';
         ctx.stroke();
+      }
+    }
+  }
 
-        ctx.fillStyle = '#ffffff';
-        ctx.font = `800 ${Math.round(r * 1.15)}px Segoe UI, Arial, sans-serif`;
-        ctx.textAlign = 'center';
-        ctx.textBaseline = 'middle';
-        ctx.fillText(c.letter, cx, cy + 1);
+  // Pass B: Draw uniform, high-contrast circular letter badges (sharp in color AND B&W printouts!)
+  for (const c of callouts) {
+    const labelStr = c.letter;
+    const isMultiChar = labelStr.length > 1;
+    const badgeR = isMultiChar ? Math.round(targetBadgeR * 1.15) : targetBadgeR;
+    const fontSize = Math.round(badgeR * (isMultiChar ? 1.05 : 1.32));
+
+    const drawBadgeAt = (rawCx, rawCy) => {
+      const margin = badgeR + 3;
+      const cx = Math.max(margin, Math.min(w - margin, rawCx));
+      const cy = Math.max(margin, Math.min(h - margin, rawCy));
+
+      // Crisp white halo ring so badge pops cleanly over dark/busy borders & MRI backgrounds
+      ctx.beginPath();
+      ctx.arc(cx, cy, badgeR + Math.max(2, Math.round(badgeR * 0.14)), 0, Math.PI * 2);
+      ctx.fillStyle = '#ffffff';
+      ctx.fill();
+
+      // Deep high-contrast ink circle (prints solid black/navy even on B&W laser printers)
+      ctx.beginPath();
+      ctx.arc(cx, cy, badgeR, 0, Math.PI * 2);
+      ctx.fillStyle = '#0f172a';
+      ctx.fill();
+
+      ctx.fillStyle = '#ffffff';
+      ctx.font = `900 ${fontSize}px Arial, "Segoe UI", sans-serif`;
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+      // Slight optical vertical tweak for lowercase glyphs (a, b, c, d, g, p...)
+      ctx.fillText(labelStr, cx, cy + Math.round(fontSize * 0.04));
+    };
+
+    if (isPinMode && c.pins.length) {
+      for (const pin of c.pins) {
+        drawBadgeAt(pin.x * w, pin.y * h);
       }
     } else {
       for (const box of c.boxes) {
-        const rx = Math.max(0, Math.floor(box.x * w) - 2);
-        const ry = Math.max(0, Math.floor(box.y * h) - 2);
-        const rw = Math.min(w - rx, Math.ceil(box.w * w) + 4);
-        const rh = Math.min(h - ry, Math.ceil(box.h * h) + 4);
-        const radius = Math.min(8, Math.round(Math.min(rw, rh) * 0.22));
-
-        // Opaque light-tinted occlusion box covering all underlying printed text
-        drawRoundedRect(ctx, rx, ry, rw, rh, radius);
-        ctx.fillStyle = '#edf4f8';
-        ctx.fill();
-        ctx.lineWidth = Math.max(2, Math.round(w * 0.0022));
-        ctx.strokeStyle = '#0f6277';
-        ctx.stroke();
-
-        // Crisp high-contrast letter badge centered in box
-        const fontSize = Math.max(13, Math.min(baseFont, Math.round(rh * 0.68), Math.round(rw * 0.55)));
-        const badgeR = Math.max(11, Math.round(fontSize * 0.72));
-        const cx = rx + rw / 2;
-        const cy = ry + rh / 2;
-
-        if (rw >= badgeR * 2.1 && rh >= badgeR * 1.9) {
-          ctx.beginPath();
-          ctx.arc(cx, cy, badgeR, 0, Math.PI * 2);
-          ctx.fillStyle = '#0f6277';
-          ctx.fill();
-          ctx.fillStyle = '#ffffff';
-          ctx.font = `800 ${fontSize}px Segoe UI, Arial, sans-serif`;
-          ctx.textAlign = 'center';
-          ctx.textBaseline = 'middle';
-          ctx.fillText(c.letter, cx, cy + 1);
-        } else {
-          ctx.fillStyle = '#0a4e60';
-          ctx.font = `800 ${fontSize}px Segoe UI, Arial, sans-serif`;
-          ctx.textAlign = 'center';
-          ctx.textBaseline = 'middle';
-          ctx.fillText(c.letter, cx, cy + 1);
-        }
+        const cx = (box.x + box.w / 2) * w;
+        const cy = (box.y + box.h / 2) * h;
+        drawBadgeAt(cx, cy);
       }
     }
   }
